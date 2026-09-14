@@ -7,6 +7,7 @@ use Illuminate\Foundation\Support\Providers\RouteServiceProvider as ServiceProvi
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Str;
 
 class RouteServiceProvider extends ServiceProvider
 {
@@ -35,6 +36,8 @@ class RouteServiceProvider extends ServiceProvider
             Route::middleware('web')
                 ->group(base_path('routes/web.php'));
         });
+		
+		  $this->removeIndexPhpFromUrl();        
     }
 
     /**
@@ -46,4 +49,59 @@ class RouteServiceProvider extends ServiceProvider
             return Limit::perMinute(60)->by($request->user()?->id ?: $request->ip());
         });
     }
+		   
+	protected function removeIndexPhpFromUrl()
+    {        
+     
+       if (Str::contains(request()->getRequestUri(), '/index.php')  ) {
+            $url = str_replace('index.php', '', request()->getRequestUri());
+            $url = str_replace('public/', '', $url);
+
+            if (strlen($url) > 0) {
+                
+                header("Location: $url", true, 301);
+              
+                exit;
+            }
+        }
+        
+        
+        if (Str::contains(request()->getRequestUri(), '/public/index.php')  ) {
+            $url = str_replace('public/index.php', '', request()->getRequestUri());
+          
+            if (strlen($url) > 0) {
+                header("Location: $url", true, 301);
+                exit;
+            }
+        }
+      
+        if (Str::contains(request()->getRequestUri(), '/public/')  ) {
+            $url = str_replace('public/', '', request()->getRequestUri());
+          
+            if (strlen($url) > 0) {
+                header("Location: $url", true, 301);
+                exit;
+            }
+        }
+        
+        if (Str::contains(request()->getRequestUri(), '/public')  ) {
+            $url = str_replace('public', '', request()->getRequestUri());
+          
+            if (strlen($url) > 0) {
+                header("Location: $url", true, 301);
+                exit;
+            }
+        }
+
+         if (Str::contains(request()->getRequestUri(), '')  ) {
+            $url = str_replace('', '', request()->getRequestUri());
+          
+            if (strlen($url) > 0) {
+                header("Location: $url", true, 301);
+                exit;
+            }
+        }
+        
+    }
+	
 }
