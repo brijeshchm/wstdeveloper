@@ -1,7 +1,7 @@
 @extends('site.layouts.app')
 @section('title', 'Privacy Policy | WebSolutionTechnology - User Data & Privacy Protection')
-@section('description', 'Read the WebSolutionTechnology Privacy Policy to learn how we collect, use, store, and protect your personal data under the Digital Personal Data Protection Act 2023, IT Act 2000, and applicable Indian privacy laws.')
-@section('keywords', 'WebSolutionTechnology privacy policy, DPDP Act 2023 compliance, user data protection India, data security policy, personal information policy, cookies policy, online privacy policy, business listing privacy, grievance officer, data fiduciary obligations')
+@section('description', 'Read the Web Solution Technology Privacy Policy to understand how we collect, use, store and protect your personal information and data.')
+
 @section('content')
 
 @php
@@ -121,7 +121,8 @@
                 <div class="small section-body">
                     <p>This Privacy Policy ("<strong>Policy</strong>") is issued by <strong>WebSolutionTechnology Pvt. Ltd.</strong> ("WebSolutionTechnology", "Company", "we", "us", or "our"), a company incorporated under the Companies Act, 2013, having its registered office in India. This Policy governs the collection, processing, storage, transfer, and protection of personal data submitted to <strong>www.websolutiontechnology.com</strong> and our mobile applications (collectively, the "Platform").</p>
 
-                    <p>I would not list every law in one bullet list unless it directly applies to your platform’s role. For a normal software company / website privacy policy, the safest core references are:</p>
+                    <p>I would not list every law in one bullet list unless it directly applies to your platform’s role</p>
+<p>I would be more careful with these:</p>
                     <ul class="pl-4">
                         <li><strong>Digital Personal Data Protection Act, 2023</strong></li>
                         <li><strong>Information Technology Act, 2000</strong></li>
@@ -167,7 +168,7 @@
                         <h3 class="font-weight-bold subsection-title mb-2" style="font-size: 1rem;">I would be more careful with these:</h3>
                         <div class="pl-3 subsection-block">
                             <ul class="pl-4">
-                                <li><strong>IT Rules 2021</strong> Full name, date of birth, gender, profile photo</li>
+                                
                                 <li><strong>Contact data:</strong> Email address, mobile number, residential address, city, pincode</li>
                                 <li><strong>Account data:</strong> Login credentials, account preferences, communication preferences</li>
                                 <li><strong>Business listing data:</strong> Business name, address, services, working hours, photos, descriptions (for business owners)</li>
@@ -295,9 +296,9 @@
                         <div class="pl-3 subsection-block">
                             <p>We engage trusted Data Processors under <strong>Section 8(2) of the DPDP Act, 2023</strong> bound by written contracts, including:</p>
                             <ul class="pl-4 mb-0">
-                                <li>Cloud hosting providers (AWS / Google Cloud / Azure — India region)</li>
+                                <li>AWS, Google Cloud and Azure data-hosting locations are accurately described.</li>
                                 <li>Payment gateways (Razorpay, PayU, Cashfree, etc.) regulated by RBI</li>
-                                <li>SMS, OTP, and email communication services</li>
+                            
                                 <li>Analytics partners (Google Analytics — anonymized data only)</li>
                                 <li>Customer support and CRM tools</li>
                                 <li>KYC and identity verification partners</li>
@@ -463,7 +464,7 @@
                     <div class="mt-4">
                         <h3 class="font-weight-bold subsection-title mb-2" style="font-size: 1rem;">F. Governing Law &amp; Jurisdiction</h3>
                         <div class="pl-3 subsection-block">
-                            <p class="mb-0">This Policy is governed by and construed in accordance with the laws of the Republic of India. Any disputes shall be subject to the exclusive jurisdiction of the courts at <strong>[Insert City]</strong>, India, without prejudice to the powers of the Data Protection Board of India.</p>
+                            <p class="mb-0">This Policy is governed by and construed in accordance with the laws of the Republic of India. Any disputes shall be subject to the exclusive jurisdiction of the courts at <strong>Noida</strong>, India, without prejudice to the powers of the Data Protection Board of India.</p>
                         </div>
                     </div>
 
