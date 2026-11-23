@@ -27,22 +27,12 @@
 <meta name="twitter:title" content="@yield('title')" />
 <meta name="twitter:description" content="@yield('description')" />
 <meta name="twitter:image" content="@yield('og_image', asset('site/img/logos/webs.png'))" />
-<meta name="geo.region" content="@yield('geo_region', 'IN')" />
-<meta name="geo.placename" content="@yield('geo_city', 'India')" />
-<meta name="geo.position" content="@yield('geo_position', '')" />
-
-<link rel="stylesheet" href="{{asset('site/css/plugins.css')}}"> 
+<meta name="geo.region" content="@yield('geo_region', 'IN-UP')" />
+<meta name="geo.placename" content="@yield('geo_city', 'Noida')" />
+ <link rel="stylesheet" href="{{asset('site/css/plugins.css')}}"> 
 <link rel="stylesheet" href="{{asset('site/search/search.css')}}"> 
 <link rel="stylesheet" href="{{asset('site/quform/css/base.css')}}"> 
 <link href="{{asset('site/css/styles.css')}}" rel="stylesheet">
-<script async src="https://www.googletagmanager.com/gtag/js?id=UA-142182046-1"></script><script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'UA-142182046-1');
-</script>
-
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-7HLPRGBW58"></script>
 <script>

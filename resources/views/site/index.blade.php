@@ -138,9 +138,9 @@ Web Solution Technology is a trusted IT solutions company offering website devel
                         <div class="ps-lg-2-9">
                             <div class="section-title wow fadeIn" data-wow-delay="100ms">
                                 <span class="sm-title">About Us</span>
-                                <h2 class="h1 mb-1-9">Innovative Marketing Solutions for Your Success</h2>
+                                <h2 class="h1 mb-1-9">Innovative Marketing Solutions for You</h2>
                             </div>
-                            <p class="mb-1-9 wow fadeInUp" data-wow-delay="200ms">Our team is a dynamic group of web experts and industry professionals with a global perspective and a collaborative approach. We dive deep into your challenges, ask the right questions, and craft innovative solutions to bring your vision to life.</p>
+                            <p class="mb-1-9 wow fadeInUp" data-wow-delay="200ms">Our company consists of a dynamic and talented team of web specialists and industry professionals who have a global outlook and a team-based approach. We study your problem in depth, raise all relevant questions and come up with innovative marketing solutions to achieve your goals.</p>
                             <div class="d-sm-flex align-items-center mb-2-9">
                                 <div class="pe-sm-1-9 border-sm-end text-sm-center mb-3 mb-sm-0 wow fadeInUp" data-wow-delay="200ms">
                                     <h3 class="display-16 display-sm-10 display-lg-7 text-primary">12</h3>
@@ -148,11 +148,11 @@ Web Solution Technology is a trusted IT solutions company offering website devel
                                 </div>
                                 <div class="ps-sm-1-9">
                                     <ul class="list-style2 mb-0">
-                                        <li class="wow fadeInUp" data-wow-delay="300ms">Seamless Data Integration & Synchronization</li>
-                                        <li class="wow fadeInUp" data-wow-delay="400ms">Mobile-Friendly & Responsive Designs</li>
-                                        <li class="wow fadeInUp" data-wow-delay="500ms">Secure & Reliable Web Solutions</li>
-                                        <li class="wow fadeInUp" data-wow-delay="500ms">24/7 Maintenance & Support</li>
-                                        <li class="wow fadeInUp" data-wow-delay="500ms">Custom Website Development</li>
+                                        <li class="wow fadeInUp" data-wow-delay="300ms">Data Integration & Synchronization Services</li>
+                                        <li class="wow fadeInUp" data-wow-delay="400ms">Mobile and Responsive Design</li>
+                                        <li class="wow fadeInUp" data-wow-delay="500ms">Web Solutions With High Level of Security</li>
+                                        <li class="wow fadeInUp" data-wow-delay="500ms">24/7 Support</li>
+                                        <li class="wow fadeInUp" data-wow-delay="500ms">Website Development</li>
                                         <li class="wow fadeInUp" data-wow-delay="500ms">Web Application Development</li>
                                     </ul>
                                 </div>
@@ -184,7 +184,7 @@ Web Solution Technology is a trusted IT solutions company offering website devel
                                 </div>
                                 <div class="flex-grow-1 ms-3 ms-lg-4">
                                     <h3 class="h5 mb-3"><a href="#" class="text-white">Website Development Services</a></h3>
-                                    <p class="mb-3 text-white opacity7">We craft modern, responsive, and high performing websites tailored to your business needs,From sleek corporate sites to dynamic e-commerce platforms.</p>
+                                    <p class="mb-3 text-white opacity7">Our team develops contemporary, user-friendly, and efficient web sites, depending on your specific requirements, From corporate sites to e-commerce sites.</p>
                                     <a href="#!" class="text-white">Read more <i class="ti-arrow-right align-middle ms-1"></i></a>
                                 </div>
                             </div>
@@ -200,7 +200,7 @@ Web Solution Technology is a trusted IT solutions company offering website devel
                                 </div>
                                 <div class="flex-grow-1 ms-3 ms-lg-4">
                                     <h3 class="h5 mb-3"><a href="#" class="text-white">Digital Marketing</a></h3>
-                                    <p class="mb-3 text-white opacity7">Boost your brand’s visibility with our result driven digital marketing strategies, we help you attract the audience and convert leads into loyal customers.</p>
+                                    <p class="mb-3 text-white opacity7">Increase your brand visibility with the result-oriented digital marketing techniques from us, we ensure to get your audience and turn them into loyal customers.</p>
                                     <a href="#!" class="text-white">Read more <i class="ti-arrow-right align-middle ms-1"></i></a>
                                 </div>
                             </div>

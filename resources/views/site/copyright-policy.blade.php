@@ -1,7 +1,7 @@
 @extends('site.layouts.app')
-@section('title', 'Copyright Policy | WebSolutionTechnology - Content Usage & Protection Policy')
-@section('description', 'Read the WebSolutionTechnology Copyright Policy to understand content ownership, intellectual property rights, permitted usage, copyright infringement reporting, and protection of digital content published on WebSolutionTechnology.')
-@section('keywords', 'WebSolutionTechnology copyright policy, copyright protection, intellectual property rights, content usage policy, digital copyright, copyright infringement, website content protection, WebSolutionTechnology legal policy, business listing content policy, online content rights')
+@section('title', 'Copyright Policy | Web Solution Technology')
+@section('description', 'Read the Copyright Policy of Web Solution Technology to understand content ownership, intellectual property rights, permitted use and copyright infringement reporting.')
+ 
 @section('content')
 
 @php
@@ -57,13 +57,12 @@
             </div>
 
             <h1 class="display-4 font-weight-bold mb-3">
-                <span class="text-dark">Copyrights &amp;</span>
+                <span class="text-dark">Copyrights </span>
                 <span class="shimmer-text">Policy</span>
             </h1>
 
             <p class="lead mx-auto mb-4 hero-subtext" style="max-width: 640px;">
-                WebSolutionTechnology Pvt Ltd — Comprehensive policies governing the use of our training and certification services.
-            </p>
+Learn about Web Solution Technology’s website content, including our digital resources, software solutions, images, designs, and intellectual property rights.            </p>
 
             <div class="d-flex align-items-center justify-content-center flex-wrap" style="gap: 1.5rem;">
                 <div class="d-flex align-items-center small hero-meta">
@@ -242,10 +241,12 @@
                             <h2 class="h4 font-weight-bold text-dark mb-0">Copyright Takedown Notice</h2>
                         </div>
                         <div class="policy-text text-secondary">
-                            <p>WebSolutionTechnology Pvt Ltd takes copyright infringement seriously. If you believe that any content on our platform infringes your copyright, you may submit a written takedown notice.</p>
+                            <p>Ensure that the company’s registered legal name is used consistently throughout the website. Currently, the names ‘WebSolutionTechnology Pvt Ltd’ and ‘Web Solution Technology IT Company’ are used inconsistently. Please replace them with the correct registered company name.</p>
                             <p>
-                                The description of the work believed to be infringed, with adequate information to identify the work, must be provided.
-                                WebSolutionTechnology responds to all valid notices within <strong class="text-dark">30 business days</strong>.
+                                 We aim to acknowledge valid copyright takedown notices within
+    <strong class="text-dark">3–5 business days</strong>.
+    After receiving a complete notice, we will review the complaint
+    and take appropriate action as soon as reasonably practicable.
                             </p>
 
                             <div class="takedown-box rounded-lg p-4 mt-3 mb-0">
@@ -324,10 +325,11 @@
 
                             <div class="border-top pt-4 mt-2">
                                 <p class="small mb-0">
-                                    We aim to respond to all copyright-related inquiries within
-                                    <strong class="text-dark">3–5 business days</strong>.
-                                    For urgent matters, please mark your email as
-                                    <span class="text-violet font-weight-bold">"URGENT: COPYRIGHT"</span> in the subject line.
+                                     We aim to acknowledge copyright-related inquiries within
+    <strong class="text-dark">3–5 business days</strong>.
+    For urgent matters, please mark your email as
+    <span class="text-violet font-weight-bold">"URGENT: COPYRIGHT"</span>
+    in the subject line.
                                 </p>
                             </div>
                         </div>
