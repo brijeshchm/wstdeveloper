@@ -33,14 +33,6 @@
 <link rel="stylesheet" href="{{asset('site/search/search.css')}}"> 
 <link rel="stylesheet" href="{{asset('site/quform/css/base.css')}}"> 
 <link href="{{asset('site/css/styles.css')}}" rel="stylesheet">
-<!-- Google tag (gtag.js) -->
-
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WTQV4TPQ"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-</script>
 
 <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
