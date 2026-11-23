@@ -39,7 +39,7 @@ Route::get('/about-us', [App\Http\Controllers\Site\HomeController::class, 'about
 Route::get('/portfolio', [App\Http\Controllers\Site\HomeController::class, 'Portfolio'])->name('portfolio');
 Route::get('/contact-us', [App\Http\Controllers\Site\HomeController::class, 'Contact'])->name('contact-us');
  
-Route::get('/support', [App\Http\Controllers\Site\HomeController::class, 'supports']);
+// Route::get('/support', [App\Http\Controllers\Site\HomeController::class, 'supports']);
 Route::post('/dataSaveForm',[App\Http\Controllers\Site\ContactController::class, 'saveDataEnquiry']);
 
 

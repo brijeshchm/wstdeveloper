@@ -2,44 +2,44 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9 http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
 <url>
 <loc>https://www.websolutiontechnology.com/</loc>
-<lastmod>2025-05-09T09:59:21+00:00</lastmod>
+<lastmod>2026-11-23T09:59:21+00:00</lastmod>
 <priority>1.00</priority>
 </url>
 <url>
 <loc>https://www.websolutiontechnology.com/about-us</loc>
-<lastmod>2025-05-09T09:59:21+00:00</lastmod>
+<lastmod>2026-11-23T09:59:21+00:00</lastmod>
 <priority>0.80</priority>
 </url>
 <url>
 <loc>https://www.websolutiontechnology.com/portfolio</loc>
-<lastmod>2025-05-09T09:59:21+00:00</lastmod>
+<lastmod>2026-11-23T09:59:21+00:00</lastmod>
 <priority>0.80</priority>
 </url>
 
  <url>
 <loc>https://www.websolutiontechnology.com/contact-us</loc>
-<lastmod>2025-05-09T09:59:21+00:00</lastmod>
+<lastmod>2026-11-23T09:59:21+00:00</lastmod>
 <priority>0.80</priority>
 </url>
  
 
  <url>
-<loc>https://www.websolutiontechnology.com/terms-condition</loc>
-<lastmod>2025-05-09T09:59:21+00:00</lastmod>
+<loc>https://www.websolutiontechnology.com/terms-conditions</loc>
+<lastmod>2026-11-23T09:59:21+00:00</lastmod>
 <priority>0.80</priority>
 </url>
  
 
  <url>
 <loc>https://www.websolutiontechnology.com/support</loc>
-<lastmod>2025-05-09T09:59:21+00:00</lastmod>
+<lastmod>2026-11-23T09:59:21+00:00</lastmod>
 <priority>0.80</priority>
 </url>
  
 
  <url>
 <loc>https://www.websolutiontechnology.com/services</loc>
-<lastmod>2025-05-09T09:59:21+00:00</lastmod>
+<lastmod>2026-11-23T09:59:21+00:00</lastmod>
 <priority>0.80</priority>
 </url>
  

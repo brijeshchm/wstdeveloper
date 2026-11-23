@@ -145,7 +145,7 @@ class HomeController extends Controller
      public function blogdetails(Request $request, $slug)
     {
        
-        $blogDetails =  Blog::where('slug',$slug)->first();
+        $blogDetails =  Blog::where('slug',$slug)->firstOrFail();
             
     // dd($blogDetails);
 
@@ -296,13 +296,17 @@ class HomeController extends Controller
 	 public function serviceDetails(Request $request,$slug)
 	{	
  		$categories = Categories::where('status', '1')->get();
- 		$categoryDetails = Categories::where('slug',$slug)->where('status', '1')->first();
+
+        $categoryDetails = Categories::where('slug', $slug)
+        ->where('status', '1')
+        ->firstOrFail();
+
+
  		$services = Services::where('categories_id',$categoryDetails->id)->where('status', '1')->get();
 		if (!empty($services)) {
 		 
 		return view('site.service-details',['categories'=>$categories,'services'=>$services,'categoryDetails'=>$categoryDetails,'slug'=>$slug]);
-		}else{
-		 
+		}else{		 
 			return response()->view('site.error410', [], 410);
 		}
     }
@@ -311,9 +315,9 @@ class HomeController extends Controller
 	
 	public function serviceChildDetails(Request $request,$slug,$mslug)
 	{	
- 		$serviceChildDetails = Services::where('service_slug',$mslug)->where('status', '1')->first();
+ 		$serviceChildDetails = Services::where('service_slug',$mslug)->where('status', '1')->firstOrFail();
 		
-		$categories = Categories::where('slug',$slug)->where('status', '1')->first();		
+		$categories = Categories::where('slug',$slug)->where('status', '1')->firstOrFail();		
 		$services = Services::where('categories_id',$categories->id)->where('status', '1')->get();
 		if (!empty($serviceChildDetails)) {
 		return view('site.service-child-details',['services'=>$services,'categories'=>$categories,'slug'=>$slug,'serviceChildDetails'=>$serviceChildDetails]);
