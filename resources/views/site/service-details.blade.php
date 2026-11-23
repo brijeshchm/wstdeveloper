@@ -781,7 +781,7 @@
     if ($hasRating) {
         $serviceSchema['aggregateRating'] = [
             '@type' => 'AggregateRating',
-            'ratingValue' => round($rating, 1),
+            'ratingValue' => number_format($rating, 1),
             'ratingCount' => $count,
             'bestRating' => 5,
             'worstRating' => 1,
