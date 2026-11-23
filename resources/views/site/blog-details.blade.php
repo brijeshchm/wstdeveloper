@@ -1,8 +1,64 @@
 @extends('site.layouts.app')
 @section('title', $blogDetails['meta_title'] ?? '')
 @section('description', $blogDetails['meta_description'] ?? '')
-@section('keywords', $blogDetails['meta_keywords'] ?? '')
+@section('meta_ogType')
+<meta property="og:type" content="article" />
+@endsection
 @section('content')
+@php
+    $blogUrl = route('blog.details', [
+        'slug' => $blogDetails->slug,
+    ]);
+
+    $blogSchema = [
+        '@context' => 'https://schema.org',
+        '@type' => 'BlogPosting',
+        '@id' => $blogUrl . '#article',
+        'url' => $blogUrl,
+        'mainEntityOfPage' => [
+            '@type' => 'WebPage',
+            '@id' => $blogUrl,
+        ],
+        'headline' => $blogDetails->title,
+        'description' => trim(strip_tags(
+            $blogDetails->meta_description ?? ''
+        )),
+        'publisher' => [
+            '@type' => 'Organization',
+            'name' => 'Web Solution Technology',
+            'url' => route('home'),
+            'logo' => [
+                '@type' => 'ImageObject',
+                'url' => 'https://www.websolutiontechnology.com/site/img/logos/webs.png',
+            ],
+        ],
+    ];
+
+    if ($blogDetails->created_at) {
+        $blogSchema['datePublished'] =
+            \Carbon\Carbon::parse($blogDetails->created_at)
+                ->toIso8601String();
+    }
+
+    if ($blogDetails->updated_at) {
+        $blogSchema['dateModified'] =
+            \Carbon\Carbon::parse($blogDetails->updated_at)
+                ->toIso8601String();
+    }
+@endphp
+
+<script type="application/ld+json">
+{!! json_encode(
+    $blogSchema,
+    JSON_UNESCAPED_SLASHES
+    | JSON_UNESCAPED_UNICODE
+    | JSON_HEX_TAG
+    | JSON_HEX_AMP
+    | JSON_HEX_APOS
+    | JSON_HEX_QUOT
+) !!}
+</script>
+
 
 {{-- ═══════════════════════════════
      SCROLL PROGRESS BAR
@@ -123,8 +179,7 @@
 										?>
 								<div itemscope itemtype="https://schema.org/Product" style="font-size: 12px;font-weight: 500;color:#000;">
 									<div class="text-primary" itemprop="name">
-										<h1 title="<?php  if (!empty($blogDetails['title'])) { $key = $blogDetails['title'];
-							echo trim($key); } ?>"><?php  if (!empty($blogDetails['title'])) { $key = $blogDetails['title'];
+										<h1><?php  if (!empty($blogDetails['title'])) { $key = $blogDetails['title'];
 							echo trim($key); } ?></h1>
 									</div>
 									<div itemprop="aggregateRating" itemscope itemtype="https://schema.org/AggregateRating">

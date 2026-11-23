@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>@yield('title')</title>
 <meta name="keywords" content="@yield('keywords')">
@@ -21,7 +21,11 @@
 <meta property="og:title" content="@yield('title', 'Web Solution technology')" />
 <meta property="og:description" content="@yield('description')" />
 <meta property="og:url" content="{{ url()->current() }}" />
+@if(View::hasSection('meta_ogType'))
+@yield('meta_ogType')
+@else
 <meta property="og:type" content="website" />
+@endif
 <meta property="og:image" content="@yield('og_image', asset('site/img/logos/webs.png'))" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="@yield('title')" />
