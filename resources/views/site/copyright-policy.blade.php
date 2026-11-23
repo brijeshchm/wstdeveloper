@@ -43,7 +43,14 @@
         'A statement of accuracy and authorization, under penalty of perjury',
     ];
 @endphp
-
+<style>
+    section {
+    padding: 0px 0;
+    overflow: hidden;
+    background: #fff;
+    position: relative;
+}
+</style>
 <div class="copyright-page bg-light min-vh-100">
 
     {{-- Hero --}}
@@ -57,7 +64,7 @@
             </div>
 
             <h1 class="display-4 font-weight-bold mb-3">
-                <span class="text-dark">Copyrights </span>
+                <span class="text-dark">Copyright </span>
                 <span class="shimmer-text">Policy</span>
             </h1>
 
@@ -67,7 +74,7 @@ Learn about Web Solution Technology’s website content, including our digital r
             <div class="d-flex align-items-center justify-content-center flex-wrap" style="gap: 1.5rem;">
                 <div class="d-flex align-items-center small hero-meta">
                     <span class="dot dot-violet mr-2"></span>
-                    Last updated: April 2026
+                    Copyright Policy
                 </div>
                 <div class="d-flex align-items-center small hero-meta">
                     <span class="dot dot-fuchsia mr-2"></span>
@@ -115,9 +122,9 @@ Learn about Web Solution Technology’s website content, including our digital r
                             </p>
                             <div>
                                 @foreach([
-                                    ['Copyright Owner', 'WebSolutionTechnology Pvt Ltd'],
+                                    ['Copyright Owner', 'Web Solution Technology'],
                                     ['Scope', 'Global'],
-                                    ['Takedown', '30 days'],
+                                    ['Response', '3–5 business days'],
                                     ['Jurisdiction', 'India'],
                                 ] as [$label, $value])
                                 <div class="d-flex justify-content-between align-items-center small mb-2">
@@ -145,7 +152,7 @@ Learn about Web Solution Technology’s website content, including our digital r
                         </div>
                         <div class="policy-text text-secondary">
                             <p>
-                                WebSolutionTechnology Pvt Ltd (<strong class="text-dark">"WebSolutionTechnology"</strong>,
+                                Web Solution Technology (<strong class="text-dark">"Web Solution Technology"</strong>,
                                 <strong class="text-dark">"we"</strong>, <strong class="text-dark">"us"</strong>,
                                 or <strong class="text-dark">"our"</strong>) respects the intellectual property rights of others
                                 and expects users of our platform to do the same.
@@ -175,13 +182,13 @@ Learn about Web Solution Technology’s website content, including our digital r
                         <div class="policy-text text-secondary">
                             <p>
                                 The WebSolutionTechnology platform and all of its original content, features, and functionality are owned by
-                                WebSolutionTechnology Pvt Ltd and are protected by international copyright, trademark, patent, trade secret,
+                                Web Solution Technology and are protected by international copyright, trademark, patent, trade secret,
                                 and other intellectual property or proprietary rights laws.
                             </p>
                             <p>
                                 Unless explicitly stated otherwise, you may not reproduce, distribute, create derivative works of,
                                 publicly display, publicly perform, republish, download, store, or transmit any of the material on
-                                our platform without prior written consent from WebSolutionTechnology Pvt Ltd.
+                                our platform without prior written consent from Web Solution Technology.
                             </p>
 
                             <div class="protected-box rounded-lg p-4 mt-4 mb-0">
@@ -241,7 +248,11 @@ Learn about Web Solution Technology’s website content, including our digital r
                             <h2 class="h4 font-weight-bold text-dark mb-0">Copyright Takedown Notice</h2>
                         </div>
                         <div class="policy-text text-secondary">
-                            <p>Ensure that the company’s registered legal name is used consistently throughout the website. Currently, the names ‘WebSolutionTechnology Pvt Ltd’ and ‘Web Solution Technology IT Company’ are used inconsistently. Please replace them with the correct registered company name.</p>
+                            <p>
+                                Web Solution Technology respects intellectual property rights. If you believe that any
+                                content on our website infringes your copyright, please contact us with the relevant
+                                details so that we can review your complaint.
+                            </p>
                             <p>
                                  We aim to acknowledge valid copyright takedown notices within
     <strong class="text-dark">3–5 business days</strong>.
@@ -274,11 +285,11 @@ Learn about Web Solution Technology’s website content, including our digital r
                             <h2 class="h4 font-weight-bold text-dark mb-0">Jurisdiction</h2>
                         </div>
                         <div class="policy-text text-secondary">
-                            <p>This Copyright Policy shall be governed by and construed in accordance with the laws of India, without regard to its conflict of law provisions. WebSolutionTechnology Pvt Ltd is registered and operates under the jurisdiction of Indian law.</p>
-                            <p class="mb-0">For disputes arising from this policy, you agree to submit to the exclusive jurisdiction of the courts located in Bangalore, Karnataka, India. This policy applies globally to all users of the WebSolutionTechnology platform regardless of geographic location.</p>
+                            <p>This Copyright Policy is intended to be interpreted in accordance with the applicable laws of India.</p>
+                            <p class="mb-0">Any dispute relating to this policy will be subject to the jurisdiction of the courts that have legal authority over the matter. This policy applies to users who access our website from different locations, subject to applicable local laws.</p>
 
                             <div class="d-flex flex-wrap mt-3" style="gap: 0.6rem;">
-                                @foreach(['Information Technology Act, 2000', 'Copyright Act, 1957', 'DMCA Compliant', 'GDPR Aware'] as $tag)
+                                @foreach(['Information Technology Act, 2000', 'Copyright Act, 1957'] as $tag)
                                 <span class="badge badge-pill jurisdiction-tag px-3 py-2">{{ $tag }}</span>
                                 @endforeach
                             </div>
@@ -305,8 +316,8 @@ Learn about Web Solution Technology’s website content, including our digital r
                                             @include('site.icons.mail', ['class' => 'icon-sm'])
                                         </div>
                                         <div>
-                                            <p class="text-muted small mb-1">Copyright Officer</p>
-                                            <a href="mailto:info@WebSolutionTechnology.com" class="font-weight-bold text-dark small contact-link">info@WebSolutionTechnology.com</a>
+                                            <p class="text-muted small mb-1">Copyright Inquiries</p>
+                                            <a href="mailto:info@websolutiontechnology.com" class="font-weight-bold text-dark small contact-link">info@websolutiontechnology.com</a>
                                         </div>
                                     </div>
                                 </div>
@@ -317,7 +328,7 @@ Learn about Web Solution Technology’s website content, including our digital r
                                         </div>
                                         <div>
                                             <p class="text-muted small mb-1">Registered Office</p>
-                                            <p class="font-weight-bold text-dark small mb-0">Bangalore, Karnataka, India</p>
+                                            <p class="font-weight-bold text-dark small mb-0">India</p>
                                         </div>
                                     </div>
                                 </div>
@@ -352,18 +363,20 @@ Learn about Web Solution Technology’s website content, including our digital r
 (function () {
     var backToTopBtn = document.getElementById('backToTopBtn');
 
-    // Show/hide back-to-top button
-    window.addEventListener('scroll', function () {
-        if (window.scrollY > 400) {
-            backToTopBtn.classList.add('show');
-        } else {
-            backToTopBtn.classList.remove('show');
-        }
-    });
+    // Show/hide and operate the back-to-top button when it exists.
+    if (backToTopBtn) {
+        window.addEventListener('scroll', function () {
+            if (window.scrollY > 400) {
+                backToTopBtn.classList.add('show');
+            } else {
+                backToTopBtn.classList.remove('show');
+            }
+        }, { passive: true });
 
-    backToTopBtn.addEventListener('click', function () {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
+        backToTopBtn.addEventListener('click', function () {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    }
 
     // Bootstrap 4 Scrollspy needs jQuery + bootstrap.js loaded in your layout.
     // It listens for 'activate' on the scrollspy target and toggles styling via .active class (handled in CSS below).
@@ -382,7 +395,6 @@ Learn about Web Solution Technology’s website content, including our digital r
 })();
 </script>
 
- font-size: ;
 <style>
     /* ===== Hero ===== */
     .copyright-hero {
