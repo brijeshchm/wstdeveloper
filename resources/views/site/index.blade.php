@@ -69,6 +69,166 @@ Web Solution Technology is a trusted IT solutions company offering website devel
             </div>
         </section>
 
+        <div
+    class="wh-tech-strip"
+    tabindex="0"
+    aria-label="Technologies and capabilities; focus to pause scrolling"
+>
+    <div class="wh-tech-track">
+        <div class="wh-tech-group">
+            <span>Laravel</span>
+            <span>PHP</span>
+            <span>JavaScript</span>
+            <span>Node.js</span>
+            <span>Python</span>
+            <span>MySQL</span>
+            <span>Responsive Design</span>
+            <span>APIs</span>
+        </div>
+
+        <!-- Identical copy creates the seamless loop -->
+        <div class="wh-tech-group wh-tech-duplicate" aria-hidden="true">
+            <span>Laravel</span>
+            <span>PHP</span>
+            <span>JavaScript</span>
+            <span>Node.js</span>
+            <span>Python</span>
+            <span>MySQL</span>
+            <span>Responsive Design</span>
+            <span>APIs</span>
+        </div>
+    </div>
+</div>
+
+<style>
+    .wh-tech-strip {
+        --tech-gap: 48px;
+
+        position: relative;
+        width: 100%;
+        overflow: hidden;
+        padding: 24px 0;
+        border-top: 1px solid #e2e8f0;
+        border-bottom: 1px solid #e2e8f0;
+        background: #f8fafc;
+    }
+
+    .wh-tech-strip::before,
+    .wh-tech-strip::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        z-index: 1;
+        width: clamp(24px, 6vw, 100px);
+        pointer-events: none;
+    }
+
+    .wh-tech-strip::before {
+        left: 0;
+        background: linear-gradient(to right, #f8fafc, transparent);
+    }
+
+    .wh-tech-strip::after {
+        right: 0;
+        background: linear-gradient(to left, #f8fafc, transparent);
+    }
+
+    .wh-tech-strip .wh-tech-track {
+        display: flex;
+        width: max-content;
+        gap: 0;
+        animation: wh-tech-marquee 28s linear infinite;
+    }
+
+    .wh-tech-strip .wh-tech-group {
+        display: flex;
+        flex: 0 0 auto;
+        align-items: center;
+        justify-content: space-around;
+        gap: var(--tech-gap);
+        min-width: 100vw;
+        padding-right: var(--tech-gap);
+        box-sizing: border-box;
+    }
+
+    .wh-tech-strip .wh-tech-group span {
+        display: inline-flex;
+        flex-shrink: 0;
+        align-items: center;
+        gap: 14px;
+        margin: 0;
+        color: #334155;
+        font-size: 17px;
+        font-weight: 700;
+        line-height: 1.5;
+        white-space: nowrap;
+    }
+
+    .wh-tech-strip .wh-tech-group span::before {
+        content: "";
+        width: 8px;
+        height: 8px;
+        flex-shrink: 0;
+        border-radius: 50%;
+        background: #2563eb;
+        box-shadow: 0 0 0 5px #dbeafe;
+    }
+
+    .wh-tech-strip:hover .wh-tech-track,
+    .wh-tech-strip:focus-within .wh-tech-track {
+        animation-play-state: paused;
+    }
+
+    .wh-tech-strip:focus-visible {
+        outline: 3px solid #2563eb;
+        outline-offset: -3px;
+    }
+
+    @keyframes wh-tech-marquee {
+        from {
+            transform: translateX(0);
+        }
+
+        to {
+            transform: translateX(-50%);
+        }
+    }
+
+    @media (max-width: 767px) {
+        .wh-tech-strip {
+            --tech-gap: 32px;
+            padding: 20px 0;
+        }
+
+        .wh-tech-strip .wh-tech-group span {
+            font-size: 14px;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .wh-tech-strip .wh-tech-track {
+            width: 100%;
+            animation: none;
+            transform: none;
+        }
+
+        .wh-tech-strip .wh-tech-group {
+            flex: 1;
+            min-width: 0;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px 28px;
+            padding: 0 24px;
+        }
+
+        .wh-tech-strip .wh-tech-duplicate,
+        .wh-tech-strip::before,
+        .wh-tech-strip::after {
+            display: none;
+        }
+    }
+</style>
         <!-- SERVICES
         ================================================== -->
         <section>

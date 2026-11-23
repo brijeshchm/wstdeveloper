@@ -292,7 +292,7 @@
 
     .wst-service .wst-title {
         color: #fff;
-        font-size: clamp(32px, 4.5vw, 54px);
+        font-size: clamp(32px, 4.5vw, 24px);
         line-height: 1.12;
         letter-spacing: -.03em;
         margin-bottom: 22px;
@@ -685,12 +685,99 @@
             </nav>
 
             <div class="row align-items-center">
-                <div class="col-lg-7">
-                    <span class="wst-eyebrow">
-                        Web Solution Technology
-                    </span>
+                <div class="col-lg-7">                  
 
                     <h1 class="wst-title">{{ $serviceName }}</h1>
+
+
+                    @php
+    $rating = (float) ($serviceChildDetails->rating ?? 0);
+    $count = (int) ($serviceChildDetails->total_rating ?? 0);
+@endphp
+
+@if ($rating >= 1 && $rating <= 5 && $count > 0)
+    <div style="display:flex; align-items:center; flex-wrap:wrap; gap:10px; margin-top:16px;">
+        <span aria-hidden="true" style="display:inline-flex; gap:3px;">
+            @for ($i = 0; $i < 5; $i++)
+                @php
+                    $fill = max(0, min(1, $rating - $i)) * 100;
+                @endphp
+
+                <span style="position:relative; display:block; width:20px; height:20px;">
+                    <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        viewBox="0 0 24 24"
+                        width="20"
+                        height="20"
+                        style="display:block; fill:#cbd5e1;"
+                    >
+                        <path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01Z"/>
+                    </svg>
+
+                    <span style="position:absolute; inset:0 auto 0 0; width:{{ $fill }}%; overflow:hidden;">
+                        <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            viewBox="0 0 24 24"
+                            width="20"
+                            height="20"
+                            style="display:block; min-width:20px; fill:#f59e0b;"
+                        >
+                            <path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01Z"/>
+                        </svg>
+                    </span>
+                </span>
+            @endfor
+        </span>
+
+        <span>
+            <strong>{{ number_format($rating, 1) }}</strong>
+            out of 5 based on {{ number_format($count) }} ratings
+        </span>
+    </div>
+@endif
+
+@php
+    $rating = (float) ($serviceChildDetails->rating ?? 0);
+    $count = (int) ($serviceChildDetails->total_rating ?? 0);
+
+    $hasRating = $rating >= 1 && $rating <= 5 && $count > 0;
+
+    $serviceSchema = [
+        '@context' => 'https://schema.org',
+        '@type' => 'Service',
+        '@id' => url()->current() . '#service',
+        'name' => trim((string) $serviceChildDetails->name),
+        'url' => url()->current(),
+        'provider' => [
+            '@type' => 'Organization',
+            'name' => 'Web Solution Technology',
+            'url' => route('home'),
+        ],
+    ];
+
+    // Pass true only for genuine ratings of this specific service.
+    if ($hasRating) {
+        $serviceSchema['aggregateRating'] = [
+            '@type' => 'AggregateRating',
+            'ratingValue' => round($rating, 1),
+            'ratingCount' => $count,
+            'bestRating' => 5,
+            'worstRating' => 1,
+        ];
+    }
+@endphp
+
+<script type="application/ld+json">
+{!! json_encode(
+    $serviceSchema,
+    JSON_UNESCAPED_SLASHES
+    | JSON_UNESCAPED_UNICODE
+    | JSON_HEX_TAG
+    | JSON_HEX_AMP
+    | JSON_HEX_APOS
+    | JSON_HEX_QUOT
+) !!}
+</script>
 
                     <p class="wst-hero-copy">
                         {{ $intro ?: 'Tell us about your business goals. We will help you define the right project scope, requirements and next steps.' }}
