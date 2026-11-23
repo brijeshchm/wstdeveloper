@@ -687,97 +687,60 @@
             <div class="row align-items-center">
                 <div class="col-lg-7">                  
 
-                    <h1 class="wst-title">{{ $serviceName }}</h1>
+                     
 
+@if(!empty($serviceChildDetails))
+								<?php
+						$rating = $serviceChildDetails->rating;
+						$stars = 'star_4.75_new.png';
+						$ext = '.png';
+						switch ($rating) {
+							case 0:
+								$stars = 'star_1' . $ext;
+								break;
+							case 2:
+								$stars = 'star_2' . $ext;
+								break;
+							case 3:
+								$stars = 'star_3' . $ext;
+								break;
+							case 3.5:
+								$stars = 'star_3.5_new' . $ext;
+								break;
+							case 4:
+								$stars = 'star_4' . $ext;
+								break;
+							case 4.5:
+								$stars = 'star_4.5_new' . $ext;
+								break;
+							case 4.75:
+								$stars = 'star_4.75_new' . $ext;
+								break;
+							case 5:
+								$stars = 'star_5_new' . $ext;
+								break;
+						}
+										?>
+								<div itemscope itemtype="https://schema.org/Product" style="font-size: 12px;font-weight: 500;color:#fff;">
+									<div class="text-primary" itemprop="name">
+										<h1 class="wst-title"><?php  if (!empty($serviceChildDetails->name)) { $key = $serviceChildDetails->name;
+							echo trim($key); } ?></h1>
+									</div>
+									<div itemprop="aggregateRating" itemscope itemtype="https://schema.org/AggregateRating">
+										<img loading="lazy" itemprop="image" src="{{ asset('site/' . $stars) }}"
+											alt="5 Star Rating: Very Good" />
+										<span itemprop="ratingValue"><?php if (!empty($serviceChildDetails->rating)) {
+							echo number_format((float) $serviceChildDetails->rating, 1, '.', '');
+						} else {
+							echo "1.0";
+						} ?></span> out of <span itemprop="bestRating">5</span> based on <span itemprop="ratingCount">{{$serviceChildDetails->total_rating }}</span> ratings
+									</div>
+								</div>
+					@endif
+ 
 
-                    @php
-    $rating = (float) ($serviceChildDetails->rating ?? 0);
-    $count = (int) ($serviceChildDetails->total_rating ?? 0);
-@endphp
-
-@if ($rating >= 1 && $rating <= 5 && $count > 0)
-    <div style="display:flex; align-items:center; flex-wrap:wrap; gap:10px; margin-top:16px;">
-        <span aria-hidden="true" style="display:inline-flex; gap:3px;">
-            @for ($i = 0; $i < 5; $i++)
-                @php
-                    $fill = max(0, min(1, $rating - $i)) * 100;
-                @endphp
-
-                <span style="position:relative; display:block; width:20px; height:20px;">
-                    <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        viewBox="0 0 24 24"
-                        width="20"
-                        height="20"
-                        style="display:block; fill:#cbd5e1;"
-                    >
-                        <path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01Z"/>
-                    </svg>
-
-                    <span style="position:absolute; inset:0 auto 0 0; width:{{ $fill }}%; overflow:hidden;">
-                        <svg
-                            xmlns="http://www.w3.org/2000/svg"
-                            viewBox="0 0 24 24"
-                            width="20"
-                            height="20"
-                            style="display:block; min-width:20px; fill:#f59e0b;"
-                        >
-                            <path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01Z"/>
-                        </svg>
-                    </span>
-                </span>
-            @endfor
-        </span>
-
-        <span>
-            <strong>{{ number_format($rating, 1) }}</strong>
-            out of 5 based on {{ number_format($count) }} ratings
-        </span>
-    </div>
-@endif
-
-@php
-    $rating = (float) ($serviceChildDetails->rating ?? 0);
-    $count = (int) ($serviceChildDetails->total_rating ?? 0);
-
-    $hasRating = $rating >= 1 && $rating <= 5 && $count > 0;
-
-    $serviceSchema = [
-        '@context' => 'https://schema.org',
-        '@type' => 'Service',
-        '@id' => url()->current() . '#service',
-        'name' => trim((string) $serviceChildDetails->name),
-        'url' => url()->current(),
-        'provider' => [
-            '@type' => 'Organization',
-            'name' => 'Web Solution Technology',
-            'url' => route('home'),
-        ],
-    ];
-
-    // Pass true only for genuine ratings of this specific service.
-    if ($hasRating) {
-        $serviceSchema['aggregateRating'] = [
-            '@type' => 'AggregateRating',
-            'ratingValue' => number_format($rating, 1),
-            'ratingCount' => $count,  
-             'bestRating' => 5,
-            'worstRating' => 1,           
-        ];
-    }
-@endphp
-
-<script type="application/ld+json">
-{!! json_encode(
-    $serviceSchema,
-    JSON_UNESCAPED_SLASHES
-    | JSON_UNESCAPED_UNICODE
-    | JSON_HEX_TAG
-    | JSON_HEX_AMP
-    | JSON_HEX_APOS
-    | JSON_HEX_QUOT
-) !!}
-</script>
+ 
+ 
 
                     <p class="wst-hero-copy">
                         {{ $intro ?: 'Tell us about your business goals. We will help you define the right project scope, requirements and next steps.' }}
