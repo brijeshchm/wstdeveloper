@@ -366,10 +366,24 @@
                     </div>
 
                     <div class="mt-4">
-                        <h3 class="font-weight-bold subsection-title mb-2" style="font-size: 1rem;">Governing Law &amp; Jurisdiction</h3>
-                        <div class="pl-3 subsection-block">
-                            <p class="mb-0">This Policy is governed by and construed in accordance with the laws of the Republic of India. Subject to the arbitration clause above, the courts at <strong>[Insert City]</strong> shall have exclusive jurisdiction over any matter arising out of or relating to this Policy.</p>
-                        </div>
+                        <h2>Privacy Questions and Grievances</h2>
+
+                            <p>
+                            If you have questions about this Privacy Policy or want
+                            to raise a concern about personal information handled by
+                            Web Solution Technology, please contact us:
+                            </p>
+
+                            <ul>
+                                <li><strong>Company:</strong> Web Solution Technology</li>
+                                <li>
+                                    <strong>Email:</strong>
+                                    <a href="mailto:info@websolutiontechnology.com">
+                                        info@websolutiontechnology.com
+                                    </a>
+                                </li>
+                                <li><strong>Phone:</strong> +91 93183 45497</li>
+                            </ul>
                     </div>
 
                     {{-- Contact box --}}

@@ -241,6 +241,8 @@
                                 <li><strong>Legal &amp; regulatory compliance:</strong> Complying with court orders, statutory authorities, tax obligations, and applicable laws of India</li>
                                 <li><strong>Dispute resolution:</strong> Enforcing our Terms, handling grievances, and resolving disputes</li>
                             </ul>
+
+                           
                         </div>
                     </div>
 
@@ -464,7 +466,12 @@
                     <div class="mt-4">
                         <h3 class="font-weight-bold subsection-title mb-2" style="font-size: 1rem;">F. Governing Law &amp; Jurisdiction</h3>
                         <div class="pl-3 subsection-block">
-                            <p class="mb-0">This Policy is governed by and construed in accordance with the laws of the Republic of India. Any disputes shall be subject to the exclusive jurisdiction of the courts at <strong>Noida</strong>, India, without prejudice to the powers of the Data Protection Board of India.</p>
+                            <p class="mb-0">This Privacy Policy is governed by the applicable laws of
+India. Any disputes relating to this Policy will be handled
+in accordance with applicable Indian laws and the
+jurisdiction of the competent courts, subject to applicable
+statutory rights and remedies.
+.</p>
                         </div>
                     </div>
 
