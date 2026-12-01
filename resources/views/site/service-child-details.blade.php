@@ -361,7 +361,7 @@
     .wst-hero-visual img {
         width: 100%;
         aspect-ratio: 4 / 3;
-        object-fit: cover;
+        
         border-radius: 16px;
         display: block;
     }
