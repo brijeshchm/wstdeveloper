@@ -218,16 +218,12 @@ class ServiceController extends Controller
 				
 				$services->rating = $request->input('rating');	
 				$services->total_rating = $request->input('total_rating');	
-				$services->faqq1 = $request->input('faqq1');
-                $services->faqa1 = $request->input('faqa1');
-                $services->faqq2 = $request->input('faqq2');
-                $services->faqa2 = $request->input('faqa2');
-                $services->faqq3 = $request->input('faqq3');
-                $services->faqa3 = $request->input('faqa3');
-                $services->faqq4 = $request->input('faqq4');
-                $services->faqa4 = $request->input('faqa4');
-                $services->faqq5 = $request->input('faqq5');
-                $services->faqa5 = $request->input('faqa5');
+				
+				for ($i = 1; $i <= 10; $i++) {
+					$services->{'faqq' . $i} = $request->input('faqq' . $i);
+					$services->{'faqa' . $i} = $request->input('faqa' . $i);
+				}
+
 
 
 

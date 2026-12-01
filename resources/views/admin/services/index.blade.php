@@ -457,28 +457,58 @@
 								
 							</div>
 							
-								<div class="row clearfix">
-							<div class="col-sm-6">
-                                    <label>Question 5</label>
-                                    <div class="form-group">
-                                        <input type="text" class="form-control" name ="faqq5" value="{{ old('faqq5',(isset($edit_data)) ? $edit_data->faqq5:"")}}" placeholder="Enter Question 5">
-                                    </div>
-                                </div>
-                                <div class="col-sm-6">
-								<label>Answer 5</label>
-								<div class="form-group">
-									  <textarea rows="4"  class="form-control no-resize" name="faqa5">{{ old('faqa5',(isset($edit_data)) ? $edit_data->faqa5:"")}}</textarea>
-							
-								 
-								</div>
-								</div>
-								
-							</div>
-							
-							
-							
+						<div class="row clearfix">
+						<div class="col-sm-6">
+						<label>Question 5</label>
+						<div class="form-group">
+						<input type="text" class="form-control" name ="faqq5" value="{{ old('faqq5',(isset($edit_data)) ? $edit_data->faqq5:"")}}" placeholder="Enter Question 5">
+						</div>
+						</div>
+						<div class="col-sm-6">
+						<label>Answer 5</label>
+						<div class="form-group">
+						<textarea rows="4"  class="form-control no-resize" name="faqa5">{{ old('faqa5',(isset($edit_data)) ? $edit_data->faqa5:"")}}</textarea>
 
 
+						</div>
+						</div>
+
+						</div>
+
+							
+							
+							 
+
+
+
+@for($i = 1; $i <= 10; $i++)
+    <div class="row clearfix">
+        <div class="col-sm-6">
+            <label>Question {{ $i }}</label>
+            <div class="form-group">
+                <input
+                    type="text"
+                    class="form-control"
+                    name="faqq{{ $i }}"
+                    value="{{ old('faqq'.$i, $edit_data->{'faqq'.$i} ?? '') }}"
+                    placeholder="Enter Question {{ $i }}"
+                >
+            </div>
+        </div>
+
+        <div class="col-sm-6">
+            <label>Answer {{ $i }}</label>
+            <div class="form-group">
+                <textarea
+                    rows="4"
+                    class="form-control no-resize"
+                    name="faqa{{ $i }}"
+                    placeholder="Enter Answer {{ $i }}"
+                >{{ old('faqa'.$i, $edit_data->{'faqa'.$i} ?? '') }}</textarea>
+            </div>
+        </div>
+    </div>
+@endfor
 
 
 
