@@ -101,22 +101,8 @@
     }
 
     // Convert rich text / line breaks into plain bullet points.
-    $aboutText = preg_replace(
-        '~<br\s*/?>|</(?:p|div|li)>~i',
-        "\n",
-        (string) ($categoryDetails->about ?? '')
-    );
-
-    $aboutText = html_entity_decode(
-        strip_tags($aboutText),
-        ENT_QUOTES | ENT_HTML5,
-        'UTF-8'
-    );
-
-    $bullets = array_values(array_filter(
-        array_map('trim', preg_split('/\R/u', $aboutText)),
-        fn ($line) => $line !== ''
-    ));
+    
+    
 
     $faqs = [];
 
@@ -990,7 +976,7 @@
     {{-- Existing category content --}}
     @if (
         !empty($categoryDetails->about_heading)
-        || count($bullets)
+         
         || count($paragraphs)
     )
         <section class="wsc-section wsc-soft">
@@ -1002,8 +988,8 @@
                         {{ $categoryDetails->about_heading ?: ('Explore ' . $categoryName) }}
                     </h2>
 
-                    @if ($aboutText)
-                          <p>{!! $aboutText !!} </p>
+                    @if ($categoryDetails->about)
+                          <p>{!! $categoryDetails->about !!} </p>
                     @endif
 
                 <style>
