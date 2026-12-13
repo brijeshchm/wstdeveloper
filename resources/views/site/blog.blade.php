@@ -56,24 +56,7 @@
             <div class="sidebar-sticky">
 
                 {{-- ── CATEGORIES ── --}}
-                <div class="sidebar-reveal sidebar-card mb-4">
-                    <h4 class="sidebar-card-title">Topics</h4>
-                    <ul class="list-unstyled topic-list mb-0">
-                        @if($categories)
-                        @foreach($categories as $cat)
-                        <li>
-                            <a href="{{ route('category.blog',$cat->name) }}" class="topic-link">
-                                <span class="d-flex align-items-center">
-                                    <span class="topic-dot mr-2"></span>
-                                    {{ ucfirst(str_replace('-', ' ', $cat['name'])) }}
-                                </span>
-                                <span class="topic-count">{{ $cat['count'] }}</span>
-                            </a>
-                        </li>
-                        @endforeach
-                        @endif
-                    </ul>
-                </div>
+                
 
                 {{-- ── POPULAR POSTS ── --}}
                 @if(!empty($popularArticles))

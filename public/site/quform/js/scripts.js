@@ -20,8 +20,9 @@
 						if(data.status){	
 										 						 
 							$(".resetData").click();
+							$("#contactFormModal").modal('hide');
 							$("#successMessage").modal('show');
-							$('.imgclass').html('<img src="../site/img/Thanks.png" style="width: 80%;text-align: center;margin: auto;display: block;">');
+							$('.imgclass').html('<img src="/site/img/Thanks.png" style="width: 40%;text-align: center;margin: auto;display: block;">');
 							$('.successhtml').html("<p class='text-center' style='font-weight: 600;'>Your Submission has been received. <br>  Our experts will reach out to you in the next 24 hours.</p>");
 							$('#successMessage').modal({backdrop:"static",keyboard:false});
 						 
@@ -34,7 +35,7 @@
 						}else{						 				
 						 				
 							$("#successMessage").modal();
-							$('.imgclass').html('<img src="../site/img/error-msg.png" style="width: 80%;text-align: center;margin: auto;display: block;">');			
+							$('.imgclass').html('<img src="/site/img/error-msg.png" style="width: 40%;text-align: center;margin: auto;display: block;">');			
 							$('.failedhtml').html("<p class='text-center'>Some Errot Please Tray again.</p>");	
 							$('#successMessage').modal({backdrop:"static",keyboard:false});	
 						}

@@ -136,9 +136,9 @@
                                 </div>
 
                                 <div class="col-sm-12">
-                                    <label>Meta Keywords</label>
+                                    <label>Defination</label>
                                     <div class="form-group">                                      
-                                        <textarea rows="4" class="form-control no-resize" name="meta_keywords">{{ old('meta_keywords', $edit_data->meta_keywords ?? '') }}</textarea>
+                                        <textarea rows="4" class="form-control no-resize" name="defination">{{ old('defination', $edit_data->defination ?? '') }}</textarea>
 
                                     </div>
                                 </div>

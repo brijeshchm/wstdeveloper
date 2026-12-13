@@ -1,8 +1,6 @@
 @extends('site.layouts.app')
-
 @section('title', trim($categoryDetails->meta_title ?? '') ?: ($categoryDetails->name . ' Services | Web Solution Technology'))
-@section('keywords', $categoryDetails->meta_keywords ?? '')
-@section('description', \Illuminate\Support\Str::limit(trim(strip_tags($categoryDetails->meta_description ?: ($categoryDetails->descripion ?? ''))), 160, ''))
+@section('description', $categoryDetails->meta_description ?: ($categoryDetails->descripion ?? ''))
 
 @section('content')
 @php
@@ -15,8 +13,8 @@
     $contactUrl = route('contact-us');
 
     $intro = trim(strip_tags(
-        $categoryDetails->meta_description
-            ?: ($categoryDetails->descripion ?? '')
+        $categoryDetails->defination
+            ?: ($categoryDetails->meta_description ?? '')
     ));
 
     $subtitle = trim((string) (
@@ -271,7 +269,7 @@
         gap: 10px;
         list-style: none;
         padding: 0;
-        margin: 0 0 42px;
+        margin: 0 0 7px;
         font-size: 13px;
         color: #cbd5e1;
     }
@@ -302,10 +300,10 @@
 
     .wsc-page .wsc-title {
         color: #fff;
-        font-size: clamp(34px, 4.5vw, 58px);
+        font-size: clamp(14px, 4.5vw, 18px);
         line-height: 1.12;
         letter-spacing: -.035em;
-        margin-bottom: 22px;
+        margin-bottom: 12px;
     }
 
     .wsc-intro {
@@ -746,8 +744,9 @@
 										?>
 								<div itemscope itemtype="https://schema.org/Product" style="font-size: 12px;font-weight: 500;color:#fff;">
 									<div class="text-primary" itemprop="name">
-										<h1 class="wsc-title"><?php  if (!empty($categoryDetails->name)) { $key = $categoryDetails->name;
-							echo trim($key); } ?></h1>
+										<h1 class="wsc-title">{{ trim($categoryDetails->h1_heading ?? '') !== ''
+    ? trim($categoryDetails->h1_heading)
+    : trim($categoryDetails->name ?? '') }}</h1>
 									</div>
 									<div itemprop="aggregateRating" itemscope itemtype="https://schema.org/AggregateRating">
 										<img loading="lazy" itemprop="image" src="{{ asset('site/' . $stars) }}"
@@ -771,12 +770,51 @@
                         <a href="#explore-services" class="wsc-button">
                             Explore Services <span aria-hidden="true">↓</span>
                         </a>
-                        <a
-                            href="{{ $contactUrl }}"
-                            class="wsc-button wsc-button-outline"
-                        >
-                            Discuss Your Project ↗
-                        </a>
+<style>
+    .wsc-button.wsc-button-whatsapp {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        padding: 12px 20px;
+        border: 1px solid #25d366;
+        border-radius: 12px;
+        background: #25d366;
+        color: #052e16;
+        box-shadow: 0 6px 16px rgba(37, 211, 102, 0.24);
+        font-weight: 700;
+        text-decoration: none;
+        transition: background-color .2s ease, box-shadow .2s ease;
+    }
+
+    .wsc-button.wsc-button-whatsapp:hover {
+        background: #1fc15a;
+        color: #052e16;
+        box-shadow: 0 8px 20px rgba(37, 211, 102, 0.32);
+    }
+
+    .wsc-button.wsc-button-whatsapp:focus-visible {
+        outline: 3px solid #128c4a;
+        outline-offset: 3px;
+    }
+</style>
+
+            <a href="https://wa.me/919318345497"
+            class="wsc-button wsc-button-whatsapp"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Discuss your project on WhatsApp">
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="1.8"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 11.5A8.5 8.5 0 0 1 8.7 19.1L3 21l1.9-5.7A8.5 8.5 0 1 1 21 11.5Z"/>
+                    <path fill="currentColor" stroke="none"
+                        d="M9.2 7.4c-.2-.4-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.4-.3.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.7 2.6 4.2 3.6 2 .8 2.5.5 3 .5.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2-.1-.1-.3-.2-.6-.3l-1.7-.8c-.3-.1-.5-.2-.7.1l-.8 1c-.1.2-.3.2-.6.1a6.7 6.7 0 0 1-3.1-2.7c-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.6-1.9Z"/>
+                </svg>
+                <span>Discuss Your Project</span>
+                <span aria-hidden="true">↗</span>
+            </a>
+
                     </div>
                 </div>
 
@@ -808,7 +846,7 @@
     <section id="explore-services" class="wsc-section">
         <div class="container">
             <div class="row mb-4">
-                <div class="col-lg-8">
+                <div class="col-lg-12">
                     <span class="wsc-eyebrow">Explore our expertise</span>
                     <h2 class="wsc-heading">{{ $categoryName }} Services</h2>
                     <p class="wsc-muted">
@@ -850,6 +888,8 @@
                 </p>
             </div>
 
+
+            
             <div id="wsc-services-grid" class="row">
                 @foreach ($serviceList as $service)
                     @php
@@ -929,6 +969,8 @@
                 @endforeach
             </div>
 
+
+
             <div
                 id="wsc-empty"
                 class="wsc-about-panel text-center"
@@ -960,21 +1002,54 @@
                         {{ $categoryDetails->about_heading ?: ('Explore ' . $categoryName) }}
                     </h2>
 
-                    @if (count($bullets))
-                        <ul class="wsc-bullets">
-                            @foreach ($bullets as $bullet)
-                                <li>{{ $bullet }}</li>
-                            @endforeach
-                        </ul>
+                    @if ($aboutText)
+                          <p>{!! $aboutText !!} </p>
                     @endif
 
-                    @foreach ($paragraphs as $paragraph)
-                        <div class="wsc-paragraph">{{ html_entity_decode(
-                            strip_tags($paragraph),
-                            ENT_QUOTES | ENT_HTML5,
-                            'UTF-8'
-                        ) }}</div>
-                    @endforeach
+                <style>
+                .wsc-paragraph-list {
+                display: grid;
+                gap: 12px;
+                margin: 0;
+                padding: 0;
+                list-style: none;
+                }
+
+                .wsc-paragraph-list .wsc-paragraph {
+                display: flex;
+                align-items: flex-start;
+                gap: 10px;
+                margin: 0;
+                line-height: 1.65;
+                }
+
+                .wsc-paragraph-arrow {
+                display: inline-grid;
+                flex: 0 0 24px;
+                width: 24px;
+                height: 24px;
+                place-items: center;
+                border-radius: 50%;
+                background: #eaf2ff;
+                color: #1d4ed8;
+                font-size: 14px;
+                font-weight: 700;
+                line-height: 1;
+                }
+                </style>
+
+                <ul class="wsc-paragraph-list" role="list">
+                @foreach ($paragraphs as $paragraph)
+                <li class="wsc-paragraph">
+                <span class="wsc-paragraph-arrow" aria-hidden="true">→</span>
+                <span>{{ html_entity_decode(
+                strip_tags($paragraph),
+                ENT_QUOTES | ENT_HTML5,
+                'UTF-8'
+                ) }}</span>
+                </li>
+                @endforeach
+                </ul>
                 </div>
             </div>
         </section>
@@ -1085,9 +1160,9 @@
                     </div>
 
                     <div class="col-lg-4 text-lg-end">
-                        <a href="{{ $contactUrl }}" class="wsc-button">
-                            Contact Our Team ↗
-                        </a>
+                            <a href="tel:+919318345497" class="wsc-button">
+                            Contact Our Team <span aria-hidden="true">↗</span>
+                            </a>
                     </div>
                 </div>
             </div>

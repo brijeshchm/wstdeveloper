@@ -26,7 +26,7 @@
                     <div class="col-lg-6 col-md-6 col-sm-12">
                         <div class="d-flex flex-row-reverse">
                             <div class="page_action">
-                                <button type="button" class="btn btn-primary"><a href="{{url('admin/serviceAdd/add')}}"> <i class="fa fa-plus" aria-hidden="true"></i> Edit product</a></button>
+                                <button type="button" class="btn btn-primary"><a href="{{url('admin/serviceAdd/add')}}"> <i class="fa fa-plus" aria-hidden="true"></i> Add  Service</a></button>
                                  
                               
                             </div>
@@ -50,98 +50,90 @@
                             <h2>{{$data['title']}}</h2>
                         </div>
                         <div class="body"> 
-                        @if(Request::segment(3)=='add')
-                         <form class="speciality_form" method="post" onsubmit="return productController.saveproduct(this)" autocomplete="off" enctype="multipart/form-data" > 
+                    <span id="autosave-status" class="text-muted" role="status" aria-live="polite">Ready to save</span>
+                         <div id="autosave-toast" role="status" hidden
+                                     class="alert alert-success"
+                                     style="position:fixed;top:1rem;right:1rem;z-index:9999;max-width:calc(100vw - 2rem);">
+                                    Category saved successfully.
+                                </div>
+                   
+                          <div class="successCourseOverview"></div><div class="errorCourseOverview"></div>
+                  
                          
-                         @elseif(Request::segment(3)=='edit')
+                         <form id="form" method="post" data-service-autosave autocomplete="off" action="{{ route('serviceEditSave',$edit_data->id)}}"  enctype="multipart/form-data">
                          
-                         <form id="form" method="post" autocomplete="off" action="" onsubmit="return productController.editSaveproduct(this,<?php echo (isset($edit_data->id)? $edit_data->id:""); ?>)"  enctype="multipart/form-data">
-                         
-                         @endif
-                            <div class="row clearfix">
-                                <div class="col-sm-6">
-									  <label>Product Name</label>
+                        @csrf
+                             <div class="row clearfix">
+                               
+								<div class="col-sm-6">
+									    <label>Category<span class="required">*</span></label>
+									<div class="form-group">
+								<select class="form-control" name="categories_id">
+								 <option value="">Select Category</option>
+								<?php if(!empty($categories) ){						 	
+									foreach($categories as $category){
+
+									?>
+									<option value="<?php echo $category->id; ?>"  @if($category->id == old('categories_id'))
+									selected="selected"	@else {{ (isset($edit_data) && $edit_data->categories_id == $category->id)? "selected":"" }}
+									@endif><?php echo $category->name; ?></option>
+					  
+									<?php	   } } ?>
+								</select>
+									</div>
+								</div>
+
+								 
+								 <div class="col-sm-6">
+									  <label>Service Name</label>
                                     <div class="form-group">
                                         <input type="text" class="form-control" name ="name" value="{{ old('name',(isset($edit_data)) ? $edit_data->name:"")}}" placeholder="Enter product Name">
                                     </div>
                                 </div>
-								     <div class="col-sm-6">
-									  <label>Category Name</label>
+
+								<div class="col-sm-6">
+                                    <label>Service slug</label>
                                     <div class="form-group">
-								<select class="form-control show-tick" name="categories_id" >
-											 
-                                                    
-                                                    
-								<?php 
-									
-									
-									if(!empty($edit_data->categories_id) ){						 	
-									foreach($categories as $category){
-									 
-									?>
-									<option value="<?php echo $category->id; ?>"  @if ($category->id == $edit_data->categories_id )
-                                            selected="selected"	
-                                            @endif><?php echo $category->name; ?></option>
-								  
-									<?php	   } } ?>
-								</select>
-								</div>
-								</div>
+                                        <input type="text" class="form-control" name ="service_slug" value="{{ old('service_slug',(isset($edit_data)) ? $edit_data->service_slug:"")}}" placeholder="Enter Service slug">
+                                    </div>
+                                </div>
 								<div class="col-sm-6">
                                     <label>Meta title</label>
                                     <div class="form-group">
                                         <input type="text" class="form-control" name ="meta_title" value="{{ old('meta_title',(isset($edit_data)) ? $edit_data->meta_title:"")}}" placeholder="Enter meta itle">
                                     </div>
                                 </div>
-								
-								<div class="col-sm-6">
-                                    <label>Meta Keyword</label>
-                                    <div class="form-group">
-                                        <input type="text" class="form-control" name ="meta_keyword" value="{{ old('meta_keyword',(isset($edit_data)) ? $edit_data->meta_keyword:"")}}" placeholder="Enter meta keyword">
-                                    </div>
-                                </div>
-                                
+									                               
                                   <div class="col-sm-6">
                                     <label>Meta Description</label>
                                     <div class="form-group">
                                         <input type="text" class="form-control" name ="meta_description" value="{{ old('meta_description',(isset($edit_data)) ? $edit_data->meta_description:"")}}" placeholder="Enter meta description">
                                     </div>
                                 </div>
-								
-								<div class="col-sm-6">
-                                    <label>product Fees</label>
+<div class="col-sm-6">
+									<label>H1 Heading dd</label>
                                     <div class="form-group">
-                                        <input type="text" class="form-control" name ="productFees" value="{{ old('productFees',(isset($edit_data)) ? $edit_data->productFees:"")}}" placeholder="Enter product Fees">
+                                        <input type="text" class="form-control" name ="h1_heading" value="{{ old('h1_heading',(isset($edit_data)) ? $edit_data->h1_heading:"")}}" placeholder="Enter h1 heading">
                                     </div>
                                 </div>
-								
-								<div class="col-sm-6">
-                                    <label>Old Fees</label>
+
+								<div class="col-sm-12">
+                                    <label>Defination</label>
                                     <div class="form-group">
-                                        <input type="text" class="form-control" name ="oldFees" value="{{ old('oldFees',(isset($edit_data)) ? $edit_data->oldFees:"")}}" placeholder="Enter Old Fees">
+                                        <textarea type="text" class="form-control" name ="defination" placeholder="Enter defination">{{ old('defination',(isset($edit_data)) ? $edit_data->defination:"")}}</textarea>
                                     </div>
                                 </div>
+
+
 								
-								<div class="col-sm-6">
-                                    <label>product Duration</label>
-                                    <div class="form-group">
-                                        <input type="text" class="form-control" name ="productDuration" value="{{ old('productDuration',(isset($edit_data)) ? $edit_data->productDuration:"")}}" placeholder="Enter product Duration">
-                                    </div>
-                                </div>
-                                
-                               								
-                                
-                            </div>
-							
-							<div class="row clearfix">
-                                <div class="col-sm-12">
+							  <div class="col-sm-6">
 								<div class="form-group mt-3">
-									<label>Photo</label>
+									<label>Banner Image</label>
                                     @if(isset($edit_data) && $edit_data->image !='')									 
 									<?php $vicons= unserialize($edit_data->image);  ?>
 									<div >
 									<img src="<?php echo asset('/'.$vicons['image']['src']); ?>" style="max-width:100px;" height="100" width="100">	
-									<a href="/admin/product/del_icon/{{$edit_data->id}}" class="btn btn-inverse btn-circle m-b-5 deleteIcon"><i class="fa fa-trash" aria-hidden="true"></i></a>
+									<a href="/admin/service/del_icon/{{$edit_data->id}}" class="btn btn-inverse btn-circle m-b-5 deleteIcon"><i class="fa fa-trash" aria-hidden="true"></i></a>
 									<input type="hidden" class="" name="image" value="{{ $edit_data->image }}" >
 									</div>
 									@else											 
@@ -149,24 +141,35 @@
 									@endif
 							
 							
-									<!--<input type="file" name="image" class="dropify">-->
+									 
 								</div>
 								</div>
-							</div>
+                                
+                               								
+                                
+                            </div>
 							
+						 
+						 
 							<div class="row clearfix">
-                                <div class="col-sm-12">
-                                    <label>product Description</label>
-								    <div class="form-group ">
-									    <textarea rows="4"  class="form-control no-resize" name="description">{{ old('description',(isset($edit_data)) ? $edit_data->description:"")}}</textarea>
-								    </div>
-							    </div>
-							</div>
+							 <div class="col-md-12">
+							<div class="card-border">
+							 
+							<div class="header">
 							
+							<h2>Section One sss</h2>
+							</div>
 							<div class="row clearfix">
+							<div class="col-sm-6">
+                                    <label>Heading One</label>
+                                    <div class="form-group">
+                                        <input type="text" class="form-control" name ="heading_one" value="{{ old('heading_one',(isset($edit_data)) ? $edit_data->heading_one:"")}}" placeholder="Enter Heading One">
+                                    </div>
+                                </div>
                                 <div class="col-sm-6">
-								<div class="form-group mt-3">
-									<label>Photo one</label>
+								<label>Photo one</label>
+								<div class="form-group">
+									
                                     @if(isset($edit_data) && $edit_data->image_one !='')									 
 									<?php $vicons= unserialize($edit_data->image_one);  ?>
 									<div >
@@ -179,31 +182,37 @@
 									@endif
 							
 							
-									<!--<input type="file" name="image" class="dropify">-->
+								 
 								</div>
 								</div>
-								<div class="col-sm-6">
-                                    <label>Heading One</label>
-                                    <div class="form-group">
-                                        <input type="text" class="form-control" name ="heading_one" value="{{ old('heading_one',(isset($edit_data)) ? $edit_data->heading_one:"")}}" placeholder="Enter Heading One">
-                                    </div>
-                                </div>
+								
 							</div>
 							
 							<div class="row clearfix">
                                 <div class="col-sm-12">
-                                    <label>product Description one</label>
+                                    <label>Description One</label>
 								    <div class="form-group ">
-									    <textarea rows="4"  class="form-control no-resize" name="description_one">{{ old('description_one',(isset($edit_data)) ? $edit_data->description_one:"")}}</textarea>
+									    <textarea rows="4"  class="form-control no-resize summernote" name="description_one">{{ old('description_one',(isset($edit_data)) ? $edit_data->description_one:"")}}</textarea>
 								    </div>
 							    </div>
 							</div>
-							
+							</div>
+							</div>
+							</div>
 							
 							<div class="row clearfix">
+							 <div class="col-md-12">
+							<div class="card-border">
+							 
+							<div class="header">
+							
+							<h2>Section Two</h2>
+							</div>
+							<div class="row clearfix">
                                 <div class="col-sm-6">
-								<div class="form-group mt-3">
 									<label>Photo Two</label>
+								<div class="form-group">
+								
                                     @if(isset($edit_data) && $edit_data->image_two !='')									 
 									<?php $vicons= unserialize($edit_data->image_two);  ?>
 									<div >
@@ -216,7 +225,7 @@
 									@endif
 							
 							
-									<!--<input type="file" name="image" class="dropify">-->
+									 
 								</div>
 								</div>
 								<div class="col-sm-6">
@@ -228,18 +237,35 @@
 							</div>
 							<div class="row clearfix">
                                 <div class="col-sm-12">
-                                    <label>product Description Two</label>
+                                    <label>Description Two</label>
 								    <div class="form-group ">
-									    <textarea rows="4"  class="form-control no-resize" name="description_two">{{ old('description_two',(isset($edit_data)) ? $edit_data->description_two:"")}}</textarea>
+									    <textarea rows="4"  class="form-control no-resize summernote" name="description_two">{{ old('description_two',(isset($edit_data)) ? $edit_data->description_two:"")}}</textarea>
 								    </div>
 							    </div>
 							</div>
-							
+							</div>
+							</div>
+							</div>
 							
 							<div class="row clearfix">
+							 <div class="col-md-12">
+							<div class="card-border">
+							 
+							<div class="header">
+							
+							<h2>Section Three</h2>
+							</div>
+							<div class="row clearfix">
+							<div class="col-sm-6">
+                                    <label>Heading Three</label>
+                                    <div class="form-group">
+                                        <input type="text" class="form-control" name ="heading_three" value="{{ old('heading_three',(isset($edit_data)) ? $edit_data->heading_three:"")}}" placeholder="Enter Heading Three">
+                                    </div>
+                                </div>
                                 <div class="col-sm-6">
-								<div class="form-group mt-3">
-									<label>Photo Three</label>
+								<label>Photo Three</label>
+								<div class="form-group">
+									
                                     @if(isset($edit_data) && $edit_data->image_three !='')									 
 									<?php $vicons= unserialize($edit_data->image_three);  ?>
 									<div >
@@ -252,58 +278,155 @@
 									@endif
 							
 							
-									<!--<input type="file" name="image" class="dropify">-->
+									 
 								</div>
 								</div>
-								<div class="col-sm-6">
-                                    <label>Heading Three</label>
-                                    <div class="form-group">
-                                        <input type="text" class="form-control" name ="heading_three" value="{{ old('heading_three',(isset($edit_data)) ? $edit_data->heading_three:"")}}" placeholder="Enter Heading Three">
-                                    </div>
-                                </div>
+								
 							</div>
 							<div class="row clearfix">
                                 <div class="col-sm-12">
-                                    <label>product Description Three</label>
+                                    <label>Description Three</label>
 								    <div class="form-group ">
-									    <textarea rows="4"  class="form-control no-resize" name="description_three">{{ old('description_three',(isset($edit_data)) ? $edit_data->description_three:"")}}</textarea>
+									    <textarea rows="4"  class="form-control no-resize summernote" name="description_three">{{ old('description_three',(isset($edit_data)) ? $edit_data->description_three:"")}}</textarea>
 								    </div>
 							    </div>
 							</div>
+							</div>
+							</div>
+							</div>
+							
+							<div class="row clearfix">
+							 <div class="col-md-12">
+							<div class="card-border">
+							 
+							<div class="header">
+							
+							<h2>Section Four</h2>
+							</div>
+							
+							<div class="row clearfix">
+							<div class="col-sm-6">
+                                    <label>Heading Four</label>
+                                    <div class="form-group">
+                                        <input type="text" class="form-control" name ="heading_four" value="{{ old('heading_four',(isset($edit_data)) ? $edit_data->heading_four:"")}}" placeholder="Enter Heading four">
+                                    </div>
+                                </div>
+                                <div class="col-sm-6">
+								<label>Photo Four</label>
+								<div class="form-group">
+									
+                                    @if(isset($edit_data) && $edit_data->image_four !='')									 
+									<?php $vicons= unserialize($edit_data->image_four);  ?>
+									<div >
+									<img src="<?php echo asset('/'.$vicons['image_four']['src']); ?>" style="max-width:100px;" height="100" width="100">	
+									<a href="/admin/product/del_icon/{{$edit_data->id}}" class="btn btn-inverse btn-circle m-b-5 deleteIcon"><i class="fa fa-trash" aria-hidden="true"></i></a>
+									<input type="hidden" class="" name="image_four" value="{{ $edit_data->image }}" >
+									</div>
+									@else											 
+									<input type="file" dir="auto" name="image_four" accept=".jpeg,.jpg,.png,.svg,.webp">
+									@endif
+							
+							
+									 
+								</div>
+								</div>
+								</div>
+								
+							 
+							<div class="row clearfix">
+                                <div class="col-sm-12">
+                                    <label>Description Four</label>
+								    <div class="form-group ">
+									    <textarea rows="4"  class="form-control no-resize summernote" name="description_four">{{ old('description_four',(isset($edit_data)) ? $edit_data->description_four:"")}}</textarea>
+								    </div>
+							    </div>
+							</div>
+							
+							
+							</div>
+							</div>
+							</div>
+							
+							
+							
+							
 							<div class="row clearfix">
 								<div class="col-sm-6">
-									<select name="rating" class="form-control">
-										<option value="">Select Rating</option>
-										<option value="4" @if (4== old('rating'))
-											selected="selected"	
-										@else
-										{{ (isset($edit_data) && $edit_data->rating == 4 ) ? "selected":"" }} @endif >4</option>
-										<option value="4.5" @if (4.5== old('rating'))
-											selected="selected"	
-										@else
-										{{ (isset($edit_data) && $edit_data->rating == 4.5 ) ? "selected":"" }} @endif >4.5</option>
-										<option value="4.75" @if (4.75== old('rating'))
-											selected="selected"	
-										@else
-										{{ (isset($edit_data) && $edit_data->rating == 4.75 ) ? "selected":"" }} @endif >4.75</option>
-										<option value="4.8" @if (4.8== old('rating'))
-											selected="selected"	
-										@else
-										{{ (isset($edit_data) && $edit_data->rating == 4.8 ) ? "selected":"" }} @endif >4.8</option>
-										<option value="4.9" @if (4.9== old('rating'))
-											selected="selected"	
-										@else
-										{{ (isset($edit_data) && $edit_data->rating == 4.9 ) ? "selected":"" }} @endif >4.9</option>
-										<option value="5" @if (5== old('rating'))
-											selected="selected"	
-										@else
-										{{ (isset($edit_data) && $edit_data->rating == 5 ) ? "selected":"" }} @endif >5</option>						  
-									</select>
+								 @php
+    $ratings = [1,2,3,4, 4.5,4.6, 4.75, 4.8, 4.9, 5];
+@endphp
+
+<select name="rating" class="form-control">
+    <option value="">Select Rating</option>
+
+    @foreach($ratings as $rating)
+        <option value="{{ $rating }}"
+            {{ old('rating', isset($edit_data) ? $edit_data->rating : '') == $rating ? 'selected' : '' }}>
+            {{ $rating }}
+        </option>
+    @endforeach
+</select>
 								</div>
 								<div class="col-sm-6">
 									<input class="form-control" type="number" name="total_rating" value="{{ old('total_rating',(isset($edit_data)) ? $edit_data->total_rating:"")}}" placeholder="Enter Total Rating"> </div>
 							</div>	
-							<div class="row clearfix">                                
+							
+                            
+
+
+							<div class="row clearfix">
+							 <div class="col-md-12">
+							<div class="card-border">
+							 
+							<div class="header">
+							
+							<h2>FAQ</h2>
+							</div>
+							 
+
+							
+							
+							 
+
+
+
+@for($i = 1; $i <= 10; $i++)
+    <div class="row clearfix">
+        <div class="col-sm-6">
+            <label>Question {{ $i }}</label>
+            <div class="form-group">
+                <input
+                    type="text"
+                    class="form-control"
+                    name="faqq{{ $i }}"
+                    value="{{ old('faqq'.$i, $edit_data->{'faqq'.$i} ?? '') }}"
+                    placeholder="Enter Question {{ $i }}"
+                >
+            </div>
+        </div>
+
+        <div class="col-sm-6">
+            <label>Answer {{ $i }}</label>
+            <div class="form-group">
+                <textarea
+                    rows="4"
+                    class="form-control no-resize"
+                    name="faqa{{ $i }}"
+                    placeholder="Enter Answer {{ $i }}"
+                >{{ old('faqa'.$i, $edit_data->{'faqa'.$i} ?? '') }}</textarea>
+            </div>
+        </div>
+    </div>
+@endfor
+
+
+
+							</div>
+							</div>
+							</div>
+                         
+
+                            <div class="row clearfix">                                
                                 
                                 <div class="col-sm-12">
                                     <button type="submit" name="submit" value="submit"  class="btn btn-primary">Submit</button>
@@ -363,11 +486,253 @@
     </div>
     
 </div>
-<script src="{{asset('admin/assets/vendor/ckeditor/ckeditor.js')}}"></script>
+ 
+ 
+ 
+{{-- Load these once. If your layout already loads full jQuery and Bootstrap 4, reuse them. --}}
+<link rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/summernote@0.8.18/dist/summernote-bs4.min.css">
+
+<script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/summernote@0.8.18/dist/summernote-bs4.min.js"></script>
 
 <script>
-CKEDITOR.replace('ckeditor');
-CKEDITOR.config.height = 300;
+jQuery(function ($) {
+    $('textarea.summernote[name]').each(function () {
+        const textarea = this;
+        const form = textarea.form;
+        const $editor = $(textarea);
+
+        if (!form) return;
+
+        function syncEditor() {
+            textarea.value = $editor.summernote('isEmpty')
+                ? ''
+                : $editor.summernote('code');
+
+            return textarea.value;
+        }
+
+        function notifyAutosave() {
+            syncEditor();
+            textarea.dispatchEvent(new Event('input', { bubbles: true }));
+        }
+
+        if (!$editor.data('summernote')) {
+            $editor.summernote({ height: 500 });
+        }
+
+        $editor.on('summernote.change.categorySave', notifyAutosave);
+        $editor.on('summernote.change.codeview.categorySave', notifyAutosave);
+
+        // Sync before submit handlers that read or serialize the form.
+        form.addEventListener('submit', syncEditor, true);
+
+        // Include the latest editor HTML when autosave calls new FormData(form).
+        form.addEventListener('formdata', function (event) {
+            if (!textarea.disabled) {
+                event.formData.set(textarea.name, syncEditor());
+            }
+        });
+    });
+});
 </script>
 
+
+<style>
+    #category-save-popup {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        z-index: 99999;
+        max-width: calc(100vw - 40px);
+        padding: 13px 20px;
+        border-radius: 8px;
+        background: #166534;
+        color: #fff;
+        font-weight: 600;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, .18);
+        opacity: 0;
+        transform: translateY(-8px);
+        transition: opacity .2s ease, transform .2s ease;
+        pointer-events: none;
+    }
+
+    #category-save-popup.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        #category-save-popup { transition: none; }
+    }
+</style>
+
+
+
+<div id="category-save-popup" role="status" aria-live="polite" aria-atomic="true"></div>
+
+<script>
+(() => {
+    function initializeAutosave() {
+        const form = document.querySelector('form[data-service-autosave]');
+        const status = document.getElementById('autosave-status');
+        const popup = document.getElementById('category-save-popup');
+
+        if (!form || !status || !popup) return;
+        document.body.appendChild(popup);
+
+        const imageInput = form.querySelector('input[type="file"][name="image"]');
+        const $ = window.jQuery;
+        const about = form.elements.namedItem('about');
+        const editor = $?.fn?.summernote && about ? $(about) : null;
+
+        let saveTimer;
+        let popupTimer;
+        let revision = 0;
+        let savedRevision = 0;
+        let saving = false;
+
+        function setStatus(message, color) {
+            status.textContent = message;
+            status.className = 'text-' + color;
+        }
+
+        function scheduleSave() {
+            clearTimeout(saveTimer);
+            saveTimer = setTimeout(save, 1000);
+        }
+
+        function changed() {
+            revision++;
+            if (!saving) setStatus('Unsaved changes…', 'warning');
+            scheduleSave();
+        }
+
+        function showPopup(message) {
+            clearTimeout(popupTimer);
+            popup.textContent = message;
+            popup.classList.add('is-visible');
+            popupTimer = setTimeout(() => {
+                popup.classList.remove('is-visible');
+                popup.textContent = '';
+            }, 3000);
+        }
+
+        async function save() {
+            if (saving || revision === savedRevision) return;
+
+            if (!form.checkValidity()) {
+                setStatus('Complete the required fields before saving.', 'warning');
+                return;
+            }
+
+            const sentRevision = revision;
+            const sentImage = imageInput?.files[0];
+            saving = true;
+            setStatus('Saving…', 'warning');
+
+            try {
+                const payload = new FormData(form);
+
+                if (imageInput && !sentImage) payload.delete('image');
+
+                if (editor) {
+                    payload.set('about', editor.summernote('isEmpty') ? '' : editor.summernote('code'));
+                }
+
+                const response = await fetch(form.action, {
+                    method: 'POST',
+                    credentials: 'same-origin',
+                    headers: {
+                        Accept: 'application/json',
+                        'X-Requested-With': 'XMLHttpRequest',
+                    },
+                    body: payload,
+                });
+
+                if (response.status === 401 || response.status === 419) {
+                    throw new Error('Session expired. Copy your unsaved changes before reloading.');
+                }
+
+                if (response.redirected) {
+                    throw new Error('The save route redirected. Sign in again or return JSON from categoryEditSave.');
+                }
+
+                const result = await response.json().catch(() => null);
+                const confirmed = [true, 1, '1', 'success'].includes(result?.success)
+                    || [true, 1, '1', 'success'].includes(result?.status);
+                const rejected = [false, 0, '0', 'error'].includes(result?.success)
+                    || [false, 0, '0', 'error'].includes(result?.status);
+                const validationError = Object.values(result?.errors ?? {}).flat()[0];
+
+                if (!response.ok || !confirmed || rejected || validationError) {
+                    throw new Error(validationError || result?.message || result?.msg
+                        || 'Save failed. The categoryEditSave route must confirm success in JSON.');
+                }
+
+                savedRevision = sentRevision;
+
+                if (sentImage && imageInput.files[0] === sentImage) {
+                    imageInput.value = '';
+                }
+
+                if (savedRevision === revision) {
+                    setStatus('All changes saved', 'success');
+                    showPopup(result.message || result.msg || 'Category saved successfully.');
+                } else {
+                    setStatus('Unsaved changes…', 'warning');
+                }
+            } catch (error) {
+                setStatus(error.message || 'Save failed. Use Save now to retry.', 'danger');
+            } finally {
+                saving = false;
+                if (revision > sentRevision) scheduleSave();
+            }
+        }
+
+        form.addEventListener('input', event => {
+            const field = event.target;
+            if (field.name && field.type !== 'file' && field.tagName !== 'SELECT') changed();
+        });
+
+        form.addEventListener('change', event => {
+            const field = event.target;
+            if (field.name && (field.type === 'file' || field.tagName === 'SELECT')) changed();
+        });
+
+        if (editor) {
+            if (!editor.data('summernote')) editor.summernote({ height: 500 });
+            editor.on('summernote.change.categoryAutosave summernote.change.codeview.categoryAutosave', changed);
+        }
+
+        if ($) {
+            $(form).on('change.categoryAutosave', 'select', function (event) {
+                if (!event.originalEvent) changed();
+            });
+        }
+
+        form.addEventListener('submit', event => {
+            event.preventDefault();
+            clearTimeout(saveTimer);
+            if (revision === savedRevision) revision++;
+            save();
+        }, true);
+
+        window.addEventListener('beforeunload', event => {
+            if (revision !== savedRevision) {
+                event.preventDefault();
+                event.returnValue = '';
+            }
+        });
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initializeAutosave, { once: true });
+    } else {
+        initializeAutosave();
+    }
+})();
+</script>
  @endsection

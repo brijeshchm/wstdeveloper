@@ -206,19 +206,8 @@ Connect with Web Solution Technology for professional software development, webs
                 </div>
             </div>
         </section>
-<div id="successMessage" class="modal fade" role="dialog" data-backdrop="static">
-<div class="modal-dialog">
-<div class="modal-content">
-<div class="modal-body">
-<button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true"><i class="fa fa-times-circle"></i></span></button>
-<div class="imgclass"></div>
-<h3 style="text-align: center; font-size: 21px; font-weight: 600; margin-top: 16px;">Thank you for reaching out to us.</h3>
-<div class="successhtml"></div>
-<div class="failedhtml"></div>
-</div>
-</div>
-</div>
-</div>
+
+
         <!-- MAP
         ================================================== -->
         <section class="pb-0">

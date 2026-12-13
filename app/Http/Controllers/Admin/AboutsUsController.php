@@ -171,7 +171,7 @@ class AboutsUsController extends Controller
 				$abouts = Abouts::findOrFail($id);
 				$abouts->about_title = ucfirst(trim($request->input('about_title')));	
                 $abouts->meta_title = ucfirst(trim($request->input('meta_title')));	
-                $abouts->meta_keyword = $request->input('meta_keyword');	
+                $abouts->defination = $request->input('defination');	
                 $abouts->meta_description = $request->input('meta_description');	
 				$abouts->description =  $request->input('description');	
 				if ($request->hasFile('image')) {

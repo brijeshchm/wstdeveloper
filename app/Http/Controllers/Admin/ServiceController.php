@@ -71,12 +71,12 @@ class ServiceController extends Controller
 		$data['title'] ="Edit services";
         $data['header'] ="Edit services";    
 		$categories = Categories::get();
-        return view('admin.services.index',['edit_data'=>$edit_data,'data'=>$data,'categories'=>$categories]);
+        return view('admin.services.edit-services',['edit_data'=>$edit_data,'data'=>$data,'categories'=>$categories]);
     } 
     
     
 	 /**
-	 add save services Title with slug
+	 *add save services Title with slug
      * Show the application dashboard.
      *
      * @return \Illuminate\Http\Response
@@ -87,12 +87,11 @@ class ServiceController extends Controller
         if($request->ajax()){ 
 		
 		  $validator = Validator::make($request->all(),[	
-					'name' => 'required|unique:services,name|min:3|max:250',				 
-					'meta_title' => 'required',
-				
-					'meta_description' => 'required',				 
-					//'description' => 'required',
-					'categories_id' => 'required',
+				'name' => 'required|unique:services,name|min:3|max:250',			
+				'defination'     => 'nullable|string|max:255',
+				'meta_title'        => 'required|string|min:30|max:61',
+				'meta_description'  => 'required|string|min:70|max:161',
+				'h1_heading' => 'required|min:10|max:260',
 					
 			]);
 			
@@ -110,38 +109,14 @@ class ServiceController extends Controller
 				$services->service_slug =  strtolower(str_replace(".","",(str_replace(" ",'-',$request->input('name')))));	
 				$services->meta_title = $request->input('meta_title');	
 			 
-				$services->meta_keyword = $request->input('meta_keyword');	
+				$services->defination = $request->input('defination');	
 				$services->meta_description = $request->input('meta_description');	
 		 
 				$services->description = $request->input('description');	
 				
 				$services->status = 0;	
 				
-			 
-				
-				if ($request->hasFile('image')) {
-				$alt = $request->input('name');
-				$icons = [];
-				$filePath = $this->getservicesFolderStructure();
-			//	$file = Input::file('services_image');
-				$file =  $request->file('image');
-				$iconsfilename =str_replace(' ', '_', $file->getClientOriginalName());			 
-				$destinationPath = public_path($filePath);
-				$nameArr = explode('.',$iconsfilename);
-				$ext = array_pop($nameArr);
-				$name = implode('_',$nameArr);
-				if(file_exists($destinationPath.'/'.$iconsfilename)){
-				$iconsfilename = $name."_".time().'.'.$ext;
-				}
-				$file->move($destinationPath,$iconsfilename);				 
-				$icons['image'] = array(
-				'name'=>$iconsfilename,
-				'alt'=>$alt,						
-				'src'=>$filePath."/".$iconsfilename
-				);	
-				$services->image = serialize($icons);	
-				}
-				
+			  
 								
 			 
 			if($services->save()){
@@ -164,7 +139,7 @@ class ServiceController extends Controller
  
 	
  /**
-	 add save services Title with slug
+	 *add save services Title with slug
      * Show the application dashboard.
      *
      * @return \Illuminate\Http\Response
@@ -178,10 +153,11 @@ class ServiceController extends Controller
 		  $validator = Validator::make($request->all(),[	
 				
 					'name' 	=> 'required|max:255|unique:services,name,'.$id.',id',	
-				 	'meta_title' => 'required',
-				
-					'meta_description' => 'required',		 
-					'categories_id' => 'required',		 
+				  	'categories_id' => 'required',	
+					'defination'     => 'nullable|string|max:255',
+					'meta_title'        => 'required|string|min:30|max:61',
+					'meta_description'  => 'required|string|min:70|max:161',
+					'h1_heading' => 'required|min:10|max:260',	 
 			 
 			]);
 			
@@ -195,16 +171,17 @@ class ServiceController extends Controller
 				$services = services::findOrFail($id);
 				$services->name = ucfirst(trim($request->input('name')));
 				$services->categories_id = $request->input('categories_id');
-				//echo $request->input('categories_id');die;
+				 
 				$categoriesName = Categories::where('id',$request->input('categories_id'))->first()->name;				 
 				$services->slug =  strtolower(str_replace(".","",(str_replace(" ",'-',$categoriesName))));		
 				$services->service_slug =  trim($request->input('service_slug'));	
 				$services->meta_title = $request->input('meta_title');	
 			 
-				$services->meta_keyword = $request->input('meta_keyword');	
+				$services->defination = $request->input('defination');	
 				$services->meta_description = $request->input('meta_description');	
 			 
 				$services->description = $request->input('description');	
+				$services->h1_heading = $request->input('h1_heading');	
 				$services->heading_one = $request->input('heading_one');	
 				$services->description_one = $request->input('description_one');	
 				$services->heading_two = $request->input('heading_two');	
@@ -350,11 +327,11 @@ class ServiceController extends Controller
 				}	
 				
 			if($services->save()){
-				$status=1;							 
+				$status=true;							 
 				$msg="Services updated successfully!";		
 				
 			}else{
-				$status=0;							 
+				$status=false;							 
 				$msg="Services could not be updated, Please try again!";	
 			}
 		

@@ -67,13 +67,14 @@ class CategoryController extends Controller
     {	  
 		$edit_data= Categories::findOrFail(base64_decode($id)); 
 		$data['title'] ="Edit category";
-        $data['header'] ="Edit category";    
-        return view('admin.category.index',['edit_data'=>$edit_data,'data'=>$data]);
+        $data['header'] ="Edit category";   	
+	 
+        return view('admin.category.edit_category',['edit_data'=>$edit_data,'data'=>$data]);
     } 
     
     
 	 /**
-	 add save Course Title with slug
+	 * add save Course Title with slug
      * Show the application dashboard.
      *
      * @return \Illuminate\Http\Response
@@ -84,9 +85,14 @@ class CategoryController extends Controller
         if($request->ajax()){ 
 		
 		  $validator = Validator::make($request->all(),[	
-				//'name' => 'required|unique:categoryAll,name|min:3|max:25',
-					'name' => 'required|min:3|max:200',
-					'subTital' => 'required|min:50|max:200',
+				'name' => 'required|unique:categories,name|min:3|max:25',			 
+				 
+				'defination'     => 'nullable|string|max:255',
+				'meta_title'        => 'required|string|min:30|max:61',
+				'meta_description'  => 'required|string|min:70|max:161',
+				'h1_heading' => 'required|min:10|max:260',
+				'rating' => 'required|min:0|max:6',
+				'total_rating' => 'required',
 					
 			]);
 			
@@ -99,32 +105,18 @@ class CategoryController extends Controller
 				$category->name = ucwords(trim($request->input('name')));
 				$category->slug =  strtolower(str_replace(".","",(str_replace(" ",'-',$category->name))));	
 				$category->subTital = ucwords(trim($request->input('subTital')));		
+				$category->h1_heading = ucwords(trim($request->input('h1_heading')));		
+				$category->meta_title = ucwords(trim($request->input('meta_title')));		
+				$category->meta_description = $request->input('meta_description');		
+				$category->defination = $request->input('defination');
+				$category->rating = $request->input('rating');	
+				$category->total_rating = $request->input('total_rating');	
+							
 				$category->status = 0;	
 				
-				if ($request->hasFile('image')) {
-				$alt = $request->input('name');
-				$icons = [];
-				$filePath = $this->getFolderStructure();
-			//	$file = Input::file('product_image');
-				$file =  $request->file('image');
-				$iconsfilename =str_replace(' ', '_', $file->getClientOriginalName());			 
-				$destinationPath = public_path($filePath);
-				$nameArr = explode('.',$iconsfilename);
-				$ext = array_pop($nameArr);
-				$name = implode('_',$nameArr);
-				if(file_exists($destinationPath.'/'.$iconsfilename)){
-				$iconsfilename = $name."_".time().'.'.$ext;
-				}
-				$file->move($destinationPath,$iconsfilename);				 
-				$icons['image'] = array(
-				'name'=>$iconsfilename,
-				'alt'=>$alt,						
-				'src'=>$filePath."/".$iconsfilename
-				);	
-				$category->image = serialize($icons);	
-				}
+				 
 				
-				//echo "<pre>";print_r($_POST);print_r($_FILES);die;
+			 
 				
 			if($category->save()){
 				$status=1;							 
@@ -146,22 +138,26 @@ class CategoryController extends Controller
  
 	
  /**
-	 add save Course Title with slug
+	 *add save Course Title with slug
      * Show the application dashboard.
      *
      * @return \Illuminate\Http\Response
      */
     public function categoryEditSave(Request $request,$id)
     {	  
-      //  echo "<pre>";print_r($_POST);die;
+      //echo "<pre>";print_r($_POST);die;
  
         if($request->ajax()){ 
 		
 		  $validator = Validator::make($request->all(),[	
 				
-			//	'name' 	=> 'required|max:255|unique:categoryAll,name,'.$id.',id',	
-				'name' 	=> 'required',
-				'subTital' => 'required|min:50|max:2000',	
+				'name' 	=> 'required|max:255|unique:categories,name,'.$id.',id',	
+				 
+			 
+				'defination'     => 'nullable|string|max:255',
+				'meta_title'        => 'required|string|min:30|max:61',
+				'meta_description'  => 'required|string|min:70|max:161',
+				'h1_heading' => 'required|min:10|max:260',
 			 
 			]);
 			
@@ -176,10 +172,10 @@ class CategoryController extends Controller
 				$category->name = ucfirst(trim($request->input('name')));	
 				$category->slug =  strtolower(str_replace(".","",(str_replace(" ",'-',$category->name))));	
 				$category->subTital = ucwords(trim($request->input('subTital')));		
-				$category->meta_title = ucwords(trim($request->input('meta_title')));		
-				$category->meta_keywords = ucwords(trim($request->input('meta_keywords')));		
-				$category->meta_description = ucwords(trim($request->input('meta_description')));		
-				  		
+				$category->meta_title = ucwords(trim($request->input('meta_title')));					 			 		
+				$category->h1_heading = ucwords(trim($request->input('h1_heading')));					 	
+				$category->meta_description = $request->input('meta_description');		
+				$category->defination = $request->input('defination');	
                 
                 
                 $category->about_heading = $request->input('about_heading');
@@ -192,16 +188,14 @@ class CategoryController extends Controller
 				$category->rating = $request->input('rating');	
 				$category->total_rating = $request->input('total_rating');	
 			
-                $category->faqq1 = $request->input('faqq1');
-                $category->faqa1 = $request->input('faqa1');
-                $category->faqq2 = $request->input('faqq2');
-                $category->faqa2 = $request->input('faqa2');
-                $category->faqq3 = $request->input('faqq3');
-                $category->faqa3 = $request->input('faqa3');
-                $category->faqq4 = $request->input('faqq4');
-                $category->faqa4 = $request->input('faqa4');
-                $category->faqq5 = $request->input('faqq5');
-                $category->faqa5 = $request->input('faqa5');
+
+				for ($i = 1; $i <= 10; $i++) {
+					$category->{'faqq' . $i} = $request->input('faqq' . $i);
+					$category->{'faqa' . $i} = $request->input('faqa' . $i);
+				}
+
+
+               
 
 				if ($request->hasFile('image')) {
 				$icons = [];
@@ -229,12 +223,12 @@ class CategoryController extends Controller
 				
 				
 			if($category->save()){
-				$status=1;							 
-				$msg="category updated successfully!";		
+				$status=true;							 
+				$msg="Category updated successfully!";		
 				
 			}else{
-				$status=0;							 
-				$msg="category could not be updated, Please try again!";	
+				$status=false;							 
+				$msg="Category could not be updated, Please try again!";	
 			}
 		
 			 return response()->json(['status'=>$status,'msg'=>$msg],200); 

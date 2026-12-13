@@ -58,7 +58,7 @@ Route::get('/refund-policy', [App\Http\Controllers\Site\HomeController::class, '
 Route::get('/careers', [App\Http\Controllers\Site\HomeController::class, 'careers'])->name('careers');
 Route::get('/blog', [App\Http\Controllers\Site\HomeController::class, 'blog'])->name('blog.list');
 Route::get('/blog/{slug}', [App\Http\Controllers\Site\HomeController::class, 'blogDetails'])->name('blog.details');
-Route::get('/blog/category/{url}',[App\Http\Controllers\Site\HomeController::class, 'blogCategory'])->name('category.blog');
+//Route::get('/blog/category/{url}',[App\Http\Controllers\Site\HomeController::class, 'blogCategory'])->name('category.blog');
 
 
 Route::post('send-email', [App\Http\Controllers\Site\HomeController::class, 'sendEmail'])->name('send.email'); 
@@ -103,7 +103,7 @@ Route::get('/admin/service', [App\Http\Controllers\Admin\ServiceController::clas
 Route::get('/admin/serviceAdd/add', [App\Http\Controllers\Admin\ServiceController::class, 'serviceAdd'])->middleware('auth');
 Route::post('/admin/serviceSave', [App\Http\Controllers\Admin\ServiceController::class, 'serviceSave'])->middleware('auth');
 Route::get('/admin/servicesEdit/edit/{id}', [App\Http\Controllers\Admin\ServiceController::class, 'Edit'])->middleware('auth');
-Route::post('/admin/serviceEditSave/{id}', [App\Http\Controllers\Admin\ServiceController::class, 'serviceEditSave'])->middleware('auth');
+Route::post('/admin/serviceEditSave/{id}', [App\Http\Controllers\Admin\ServiceController::class, 'serviceEditSave'])->name('serviceEditSave')->middleware('auth');
 Route::get('/admin/service/status/{id}/{val}', [App\Http\Controllers\Admin\ServiceController::class, 'status'])->middleware('auth');
 Route::get('/admin/service/get-service', [App\Http\Controllers\Admin\ServiceController::class, 'getServicePagination'])->middleware('auth');
 Route::get('/admin/service/delete/{id}', [App\Http\Controllers\Admin\ServiceController::class, 'delete'])->middleware('auth');
@@ -118,7 +118,7 @@ Route::get('/admin/category', [CategoryController::class, 'index'])->middleware(
 Route::get('/admin/categoryAdd/add', [CategoryController::class, 'categoryAdd'])->middleware('auth');
 Route::post('/admin/categorySave', [CategoryController::class, 'categorySave'])->middleware('auth');
 Route::get('/admin/categoryEdit/edit/{id}', [CategoryController::class, 'Edit'])->middleware('auth');
-Route::post('/admin/categoryEditSave/{id}', [CategoryController::class, 'categoryEditSave'])->middleware('auth');
+Route::post('/admin/categoryEditSave/{id}', [CategoryController::class, 'categoryEditSave'])->name('categoryEditSave')->middleware('auth');
 Route::get('/admin/category/status/{id}/{val}', [CategoryController::class, 'status'])->middleware('auth');
 Route::get('/admin/category/get-category', [CategoryController::class, 'getcategoryPagination'])->middleware('auth');
 Route::get('/admin/category/delete/{id}', [CategoryController::class, 'delete'])->middleware('auth');

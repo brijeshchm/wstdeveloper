@@ -501,7 +501,7 @@ $(document).ready(function () {
 					contentType: false, 
                     processData: false,             
 					success:function(data){	
-					   // ;			
+					  		
 						if(data.status){	
 						 
 						$('#messagemodel .modal-title').text("Service");	
@@ -510,7 +510,7 @@ $(document).ready(function () {
 						$('#messagemodel').css({'width':'100%'});
 							removeValidationErrors($this);
 							 
-							//  window.location.href ="/admin/service";
+							 window.location.href ="/admin/service";
 						}else{
 							$('#messagemodel .modal-title').text("Service");	
 							$('#messagemodel .modal-body').html("<div class='alert alert-danger'>"+data.msg+"</div>");			
@@ -1533,9 +1533,8 @@ var CategoryController = (function(){
 			},
 
 			editSaveCategory:function(THIS,id){	
-			  var $this = $(THIS);
-			var form = new FormData(THIS);	
-			 
+			var $this = $(THIS);
+			var form = new FormData(THIS);				 
 				$.ajax({
 					url:"/admin/categoryEditSave/"+id,
 					type:"POST",					   

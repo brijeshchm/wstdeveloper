@@ -182,16 +182,27 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                                             </ul>
                                         </li>
 										<li>
+                                            
                                             <a href="{{route('portfolio')}}">Portfolio</a>    
                                         </li>
+										 
 									 
                                     </ul>
                                     <!-- end menu area -->
 
                                     <!-- start attribute navigation -->
-                                    <div class="attr-nav align-items-xl-center ms-xl-auto main-font">
+                                    <div class="attr-nav align-items-xl-center ms-xl-auto main-font gap-2">
                                         <ul>
-                                         
+                                              <li>
+                                               
+
+<button id="open-contact-popup" type="button"
+        class="btn d-inline-flex align-items-center justify-content-center"
+        aria-haspopup="dialog" aria-controls="contactFormModal">
+    Get a Free Project Quote
+    <span class="ml-2" aria-hidden="true">↗</span>
+</button>
+                          </li>
                                             <li class="d-none d-xl-inline-block"><a href="{{route('contact-us')}}" class="btn-style1 medium"><span>Contact Us</span></a></li>
                                         </ul>
                                     </div>
@@ -362,8 +373,51 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 }
    </style>
    
-   
-   
+    <style>
+    .whatsapp-float {
+        position: fixed;
+        left: 20px;
+        bottom: 20px;
+        z-index: 1030;
+        width: 52px;
+        height: 52px;
+        background-color: #128c4a;
+        color: #fff;
+        transition: background-color .2s ease;
+    }
+
+    .whatsapp-float:hover,
+    .whatsapp-float:focus {
+        background-color: #0d713b;
+        color: #fff;
+    }
+
+    .whatsapp-float:focus-visible {
+        outline: 3px solid #0d713b;
+        outline-offset: 3px;
+    }
+</style>
+
+<a href="https://wa.me/919318345497"
+   target="_blank"
+   rel="noopener noreferrer"
+   aria-label="Chat with us on WhatsApp"
+   class="whatsapp-float d-inline-flex align-items-center justify-content-center rounded-circle shadow text-decoration-none">
+    <svg xmlns="http://www.w3.org/2000/svg"
+         width="28" height="28" viewBox="0 0 24 24"
+         fill="none" stroke="currentColor" stroke-width="1.8"
+         stroke-linecap="round" stroke-linejoin="round"
+         aria-hidden="true" focusable="false">
+        <path d="M21 11.5A8.5 8.5 0 0 1 8.7 19.1L3 21l1.9-5.7A8.5 8.5 0 1 1 21 11.5Z"/>
+        <path fill="currentColor" stroke="none"
+              d="M9.2 7.4c-.2-.4-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.4-.3.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.7 2.6 4.2 3.6 2 .8 2.5.5 3 .5.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2-.1-.1-.3-.2-.6-.3l-1.7-.8c-.3-.1-.5-.2-.7.1l-.8 1c-.1.2-.3.2-.6.1a6.7 6.7 0 0 1-3.1-2.7c-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.6-1.9Z"/>
+    </svg>
+</a>
+
+
+@include('site.layouts.popup');
+
+
 
     <!-- SCROLL TO TOP
     ================================================== -->

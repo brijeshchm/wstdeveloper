@@ -27,7 +27,7 @@ protected $fillable = [
     'paragraph5',
     'paragraph6',
     'meta_title',
-    'meta_keywords',
+    'defination',
     'meta_description',
     'heading',
     'blog_description',

@@ -82,7 +82,7 @@ class BlogsController extends Controller
 				'category' => 'required',				
 				'total_rating' => 'required',					  			
 				'meta_title'=>'required|min:20|max:160',	
-				'meta_keywords'=>'required|min:20|max:260',	
+				'defination'=>'required|min:20|max:260',	
 				'meta_description'=>'required|min:45|max:260',	
 				 		 				
 			]);
@@ -128,7 +128,7 @@ class BlogsController extends Controller
 				$blog->rating = trim($request->input('rating'));					 
 				$blog->total_rating = trim($request->input('total_rating'));					 
 				$blog->meta_title = $request->input('meta_title');					 
-				$blog->meta_keywords = $request->input('meta_keywords');					 
+				$blog->defination = $request->input('defination');					 
 				$blog->meta_description = $request->input('meta_description');					 
 				 
 				$blog->category = $request->input('category');	
@@ -200,7 +200,7 @@ class BlogsController extends Controller
 				'subcategory' => 'required',				
 				'alt' => 'required',
 				'slug' => 'required',
-				'meta_keyword'=>'required|min:20|max:260',	
+				'defination'=>'required|min:20|max:260',	
 				'meta_description'=>'required|min:45|max:260',	
 				'blog_description' => 'required|min:100|max:240',				 				
 				'blog_content' => 'required',				 				
@@ -233,7 +233,7 @@ class BlogsController extends Controller
 				$blog->total_rating = trim($request->input('total_rating'));	
 				$blog->category = trim($request->input('category'));
 				$blog->subcategory = trim($request->input('subcategory'));				
-				$blog->meta_keyword = ucfirst($request->input('meta_keyword'));					 
+				$blog->defination = ucfirst($request->input('defination'));					 
 				$blog->meta_description = ucfirst($request->input('meta_description'));					 
 				$blog->blog_description = ucfirst($request->input('blog_description'));				
 				$blog->blog_content = ucfirst($request->input('blog_content'));				
@@ -538,9 +538,11 @@ class BlogsController extends Controller
             'author'            => 'nullable|string|max:255',
             'title'             => 'required|string|max:255',
             'slug'              => 'nullable|string|max:255|unique:web_blog,slug,' . $id,          
-            'meta_title'        => 'nullable|string|max:255',
-            'meta_keywords'     => 'nullable|string|max:255',
-            'meta_description'  => 'nullable|string',
+             
+            'defination'     => 'nullable|string|max:255',
+			'meta_title'        => 'required|string|min:30|max:61',
+			'meta_description'  => 'required|string|min:70|max:161',
+			'h1_heading' => 'required|min:10|max:260',
              
         ]);
  

@@ -1,9 +1,5 @@
 @extends('site.layouts.app')
-
 @section('title', trim($serviceChildDetails->meta_title ?? '') ?: ($serviceChildDetails->name . ' | Web Solution Technology'))
-
-
-
 @section('description', trim($serviceChildDetails->meta_description ?? '') ?: ('Explore ' . $serviceChildDetails->name . ' services from Web Solution Technology. Discuss your requirements, project scope and quotation.'))
 
 @section('content')
@@ -11,7 +7,7 @@
     $serviceName = trim((string) $serviceChildDetails->name);
 
     $intro = trim(strip_tags(
-        $serviceChildDetails->meta_description ?? ''
+        $serviceChildDetails->defination ?? $serviceChildDetails->meta_description??''
     ));
 
     $categorySlug = $categories->slug ?? $slug;
@@ -262,7 +258,7 @@
         gap: 10px;
         list-style: none;
         padding: 0;
-        margin: 0 0 32px;
+        margin: 0 0 7px;
         font-size: 13px;
     }
 
@@ -292,10 +288,11 @@
 
     .wst-service .wst-title {
         color: #fff;
-        font-size: clamp(32px, 4.5vw, 24px);
+       
+        font-size: clamp(14px, 4.5vw, 18px);
         line-height: 1.12;
         letter-spacing: -.03em;
-        margin-bottom: 22px;
+        margin-bottom: 12px;
     }
 
     .wst-hero-copy {
@@ -684,7 +681,7 @@
                 </ol>
             </nav>
 
-            <div class="row align-items-center">
+            <div class="row ">
                 <div class="col-lg-7">                  
 
                      
@@ -723,8 +720,9 @@
 										?>
 								<div itemscope itemtype="https://schema.org/Product" style="font-size: 12px;font-weight: 500;color:#fff;">
 									<div class="text-primary" itemprop="name">
-										<h1 class="wst-title"><?php  if (!empty($serviceChildDetails->name)) { $key = $serviceChildDetails->name;
-							echo trim($key); } ?></h1>
+										<h1 class="wst-title">{{ trim($serviceChildDetails->h1_heading ?? '') !== ''
+    ? trim($serviceChildDetails->h1_heading)
+    : trim($serviceChildDetails->name ?? '') }}</h1>
 									</div>
 									<div itemprop="aggregateRating" itemscope itemtype="https://schema.org/AggregateRating">
 										<img loading="lazy" itemprop="image" src="{{ asset('site/' . $stars) }}"
@@ -747,9 +745,51 @@
                     </p>
 
                     <div class="wst-actions">
-                        <a href="{{ $contactUrl }}" class="wst-button">
-                            Discuss Your Project <span aria-hidden="true">↗</span>
-                        </a>
+                       <style>
+    .wsc-button.wsc-button-whatsapp {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        padding: 12px 20px;
+        border: 1px solid #25d366;
+        border-radius: 12px;
+        background: #25d366;
+        color: #052e16;
+        box-shadow: 0 6px 16px rgba(37, 211, 102, 0.24);
+        font-weight: 700;
+        text-decoration: none;
+        transition: background-color .2s ease, box-shadow .2s ease;
+    }
+
+    .wsc-button.wsc-button-whatsapp:hover {
+        background: #1fc15a;
+        color: #052e16;
+        box-shadow: 0 8px 20px rgba(37, 211, 102, 0.32);
+    }
+
+    .wsc-button.wsc-button-whatsapp:focus-visible {
+        outline: 3px solid #128c4a;
+        outline-offset: 3px;
+    }
+</style>
+
+            <a href="https://wa.me/919318345497"
+            class="wsc-button wsc-button-whatsapp"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Discuss your project on WhatsApp">
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="1.8"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 11.5A8.5 8.5 0 0 1 8.7 19.1L3 21l1.9-5.7A8.5 8.5 0 1 1 21 11.5Z"/>
+                    <path fill="currentColor" stroke="none"
+                        d="M9.2 7.4c-.2-.4-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.4-.3.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.7 2.6 4.2 3.6 2 .8 2.5.5 3 .5.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2-.1-.1-.3-.2-.6-.3l-1.7-.8c-.3-.1-.5-.2-.7.1l-.8 1c-.1.2-.3.2-.6.1a6.7 6.7 0 0 1-3.1-2.7c-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.6-1.9Z"/>
+                </svg>
+                <span>Discuss Your Project</span>
+                <span aria-hidden="true">↗</span>
+            </a>
+            
 
                         <a href="#service-overview" class="wst-button wst-button-outline">
                             Explore This Service
@@ -807,12 +847,9 @@
                             </span>
                             <h3>{{ $need['title'] }}</h3>
                             <p>{{ $need['text'] }}</p>
-                            <a
-                                href="{{ $contactUrl }}"
-                                class="d-inline-block mt-3 text-primary"
-                            >
-                                Discuss this requirement →
-                            </a>
+                            
+
+                      
                         </div>
                     </div>
                 @endforeach
@@ -820,6 +857,14 @@
         </div>
     </section>
 
+
+
+
+
+
+
+
+    
     {{-- Main service content and searchable sidebar --}}
     <section id="service-overview" class="wst-section">
         <div class="container">
@@ -924,9 +969,12 @@
                                 Share your business type, required features,
                                 existing setup and preferred timeline.
                             </p>
-                            <a href="{{ $contactUrl }}" class="wst-button">
-                                Request a Consultation
-                            </a>
+                            
+
+                              <button id="open-contact-popup" type="button" class="btn btn-primary"
+                        aria-haspopup="dialog" aria-controls="contactFormModal">
+                         Request a Project Quote
+                        </button>
                         </div>
                     </div>
                 </aside>
@@ -972,9 +1020,12 @@
                         Share your requirements so the proposed scope
                         and costs can be discussed before starting.
                     </p>
-                    <a href="{{ $contactUrl }}" class="wst-button mt-3">
-                        Request a Project Quote
-                    </a>
+                    
+
+                      <button id="open-contact-popup" type="button" class="btn btn-primary"
+                        aria-haspopup="dialog" aria-controls="contactFormModal">
+                      Request a Project Quote
+                        </button>
                 </div>
 
                 <div class="col-lg-6">
@@ -1143,4 +1194,7 @@
     }
 })();
 </script>
+
+
+
 @endsection
