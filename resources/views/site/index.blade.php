@@ -1031,9 +1031,7 @@ Web Solution Technology is a trusted IT solutions company offering website devel
 							<img src="{{asset($blog_image->blog_image->src)}}" alt="{{$blog_image->blog_image->src}}" width="350" height="200">
 
 							<?php } } ?>
-                                <div class="card-list">
-                                    <a href="{{route('category.blog',$blog->category_name)}}">{{ucfirst(str_replace('-',' ',$blog->category_name))}}</a>
-                                </div>
+                               
                             </div>
                             <div class="card-body p-1-9">
                                 <span class="text-primary d-block mb-2 font-weight-600">{{date('M d Y', strtotime($blog->created_at))}}</span>
