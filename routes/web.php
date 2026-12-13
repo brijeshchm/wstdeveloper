@@ -58,7 +58,7 @@ Route::get('/refund-policy', [App\Http\Controllers\Site\HomeController::class, '
 Route::get('/careers', [App\Http\Controllers\Site\HomeController::class, 'careers'])->name('careers');
 Route::get('/blog', [App\Http\Controllers\Site\HomeController::class, 'blog'])->name('blog.list');
 Route::get('/blog/{slug}', [App\Http\Controllers\Site\HomeController::class, 'blogDetails'])->name('blog.details');
-//Route::get('/blog/category/{url}',[App\Http\Controllers\Site\HomeController::class, 'blogCategory'])->name('category.blog');
+Route::get('/blog/category/{url}',[App\Http\Controllers\Site\HomeController::class, 'blogCategory'])->name('category.blog');
 
 
 Route::post('send-email', [App\Http\Controllers\Site\HomeController::class, 'sendEmail'])->name('send.email'); 
