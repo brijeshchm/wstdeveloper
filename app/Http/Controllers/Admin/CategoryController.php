@@ -87,7 +87,7 @@ class CategoryController extends Controller
 		  $validator = Validator::make($request->all(),[	
 				'name' => 'required|unique:categories,name|min:3|max:25',			 
 				 
-				'defination'     => 'nullable|string|max:255',
+				'defination'     => 'nullable|string|max:350',
 				'meta_title'        => 'required|string|min:30|max:61',
 				'meta_description'  => 'required|string|min:70|max:161',
 				'h1_heading' => 'required|min:10|max:260',
@@ -154,7 +154,7 @@ class CategoryController extends Controller
 				'name' 	=> 'required|max:255|unique:categories,name,'.$id.',id',	
 				 
 			 
-				'defination'     => 'nullable|string|max:255',
+				'defination'     => 'nullable|string|max:350',
 				'meta_title'        => 'required|string|min:30|max:61',
 				'meta_description'  => 'required|string|min:70|max:161',
 				'h1_heading' => 'required|min:10|max:260',
