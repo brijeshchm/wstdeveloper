@@ -88,7 +88,7 @@ class ServiceController extends Controller
 		
 		  $validator = Validator::make($request->all(),[	
 				'name' => 'required|unique:services,name|min:3|max:250',			
-				'defination'     => 'nullable|string|max:255',
+				'defination'     => 'nullable|string|max:350',
 				'meta_title'        => 'required|string|min:30|max:61',
 				'meta_description'  => 'required|string|min:70|max:161',
 				'h1_heading' => 'required|min:10|max:260',
@@ -154,7 +154,7 @@ class ServiceController extends Controller
 				
 					'name' 	=> 'required|max:255|unique:services,name,'.$id.',id',	
 				  	'categories_id' => 'required',	
-					'defination'     => 'nullable|string|max:255',
+					'defination'     => 'nullable|string|max:350',
 					'meta_title'        => 'required|string|min:30|max:61',
 					'meta_description'  => 'required|string|min:70|max:161',
 					'h1_heading' => 'required|min:10|max:260',	 
