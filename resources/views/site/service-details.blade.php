@@ -957,19 +957,7 @@
 
 
 
-            <div
-                id="wsc-empty"
-                class="wsc-about-panel text-center"
-                @if ($serviceList->isNotEmpty()) hidden @endif
-            >
-                <h3 class="h5">No matching services found</h3>
-                <p class="wsc-muted">
-                    Try a different keyword or tell us what you need.
-                </p>
-                <a href="{{ $contactUrl }}" class="wsc-button">
-                    Ask Our Team
-                </a>
-            </div>
+            
         </div>
     </section>
 

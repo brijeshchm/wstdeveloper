@@ -952,14 +952,7 @@
                                 @endforeach
                             </ul>
 
-                            <p
-                                id="wst-search-empty"
-                                class="small wst-muted mt-3"
-                                @if ($serviceList->isNotEmpty()) hidden @endif
-                            >
-                                No matching services found.
-                                <a href="{{ $contactUrl }}">Ask our team</a>.
-                            </p>
+                            
                         </div>
 
                         <div class="wst-sidebar-box wst-consult">
