@@ -68,11 +68,12 @@ class ContactController extends Controller
 
 
 			$template = 'emails.sendlead';
+			$address = 'websolutiontechnology19@gmail.com';
 			$clientname=$request->input('name');
-			$check=  Mail::send($template, ['clientname'=>$clientname,'inquiry'=>$inquiry], function ($m) use ($inquiry,$request) {    
+			$check=  Mail::send($template, ['clientname'=>$clientname,'inquiry'=>$inquiry], function ($m) use ($inquiry,$request,$address) {    
 			$m->from(env('MAIL_USERNAME'), 'WebSolutionTechnology');             
 
-			$m->to('websolutiontechnology19@gmail.com', $inquiry->name)->subject($request->input('service').' | '.$inquiry->name.' - WebsolutionTechnology.com');
+			$m->to($address, $inquiry->name)->subject($request->input('service').' | '.$inquiry->name.' - WebsolutionTechnology.com');
 			});
             
 
