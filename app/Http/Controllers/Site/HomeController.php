@@ -273,7 +273,7 @@ class HomeController extends Controller
 			 
 			]);
 			
-			\Notifications::route('mail','verma19591@gmail.com')->notify(new SendContactForm($data));
+			\Notifications::route('mail','websolutiontechnology19@gmail.com')->notify(new SendContactForm($data));
 			return redirect()->route('contact-us');
 			
  

@@ -61,7 +61,22 @@ class ContactController extends Controller
 		if($inquiry->save())
 		{
 		    
-               
+               	 
+         
+            $subject =$request->input('name') .' '.$request->input('service');
+         
+
+
+			$template = 'emails.sendlead';
+			$clientname=$request->input('name');
+			$check=  Mail::send($template, ['clientname'=>$clientname,'inquiry'=>$inquiry], function ($m) use ($inquiry,$request) {    
+			$m->from(env('MAIL_USERNAME'), 'WebSolutionTechnology');             
+
+			$m->to('websolutiontechnology19@gmail.com', $inquiry->name)->subject($request->input('service').' | '.$inquiry->name.' - WebsolutionTechnology.com');
+			});
+            
+
+
 			return response()->json(['status'=>1,],200);
 		}else{
 			return response()->json(['status'=>0,],200);
