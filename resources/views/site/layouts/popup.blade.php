@@ -158,9 +158,7 @@
                 </div>
 
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-outline-secondary" data-contact-close>
-                        Close
-                    </button>
+                  
 
                     <div class="quform-submit-inner">
                         <input type="reset" class="resetData d-none">

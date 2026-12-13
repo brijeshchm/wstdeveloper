@@ -63,18 +63,15 @@ class ContactController extends Controller
 		    
                	 
          
-            $subject =$request->input('name') .' '.$request->input('service');
-         
+            // $subject =$request->input('name') .' '.$request->input('service');
+         			// $template = 'emails.sendlead';
+			// $address = 'websolutiontechnology19@gmail.com';
+			// $clientname=$request->input('name');
+			// $check=  Mail::send($template, ['clientname'=>$clientname,'inquiry'=>$inquiry], function ($m) use ($inquiry,$request,$address) {    
+			// $m->from(env('MAIL_USERNAME'), 'WebSolutionTechnology');             
 
-
-			$template = 'emails.sendlead';
-			$address = 'websolutiontechnology19@gmail.com';
-			$clientname=$request->input('name');
-			$check=  Mail::send($template, ['clientname'=>$clientname,'inquiry'=>$inquiry], function ($m) use ($inquiry,$request,$address) {    
-			$m->from(env('MAIL_USERNAME'), 'WebSolutionTechnology');             
-
-			$m->to($address, $inquiry->name)->subject($request->input('service').' | '.$inquiry->name.' - WebsolutionTechnology.com');
-			});
+			// $m->to($address, $inquiry->name)->subject($request->input('service').' | '.$inquiry->name.' - WebsolutionTechnology.com');
+			// });
             
 
 
