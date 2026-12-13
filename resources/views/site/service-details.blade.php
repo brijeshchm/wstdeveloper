@@ -106,7 +106,7 @@
 
     $faqs = [];
 
-    for ($n = 1; $n <= 5; $n++) {
+    for ($n = 1; $n <= 10; $n++) {
         $question = trim(strip_tags(
             $categoryDetails->{'faqq' . $n} ?? ''
         ));
